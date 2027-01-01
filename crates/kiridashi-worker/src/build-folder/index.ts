@@ -2,7 +2,8 @@ import { Effect, FileSystem, Path, String as Str, pipe } from "effect";
 import { Command } from "effect/cli";
 
 /** @hime5 kiridashi-worker.build-folder.setting */
-const SETTING = '[build]\ntarget-dir = ".cache/target"\n';
+const SETTING =
+  '[build]\ntarget-dir = ".cache/target"\n\n[env]\nCMAKE_POLICY_VERSION_MINIMUM = "3.5"\n';
 
 /**
  * @stability unstable

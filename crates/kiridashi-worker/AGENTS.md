@@ -2,7 +2,7 @@
 
 One executable with one subcommand per GPU stage. It reads the file given by `--manifest` and prints one JSON event per line.
 
-- Installing the packages points Cargo at `.cache/target`, because msch reports sources that a build script copies to `target/`.
+- Installing the packages points Cargo at `.cache/target`, because msch reports sources that a build script copies to `target/`. It also sets `CMAKE_POLICY_VERSION_MINIMUM`, because CMake 4 refuses the build file of libsamplerate-sys without it.
 - `src/protocol.rs` is generated from `@kiridashi/core`. Do not edit it.
 - Standard output carries only events. Logs go to standard error.
 - Exit code 86 means that the GPU ran out of memory. The executor then retries with half the batch.
