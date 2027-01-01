@@ -1,0 +1,40 @@
+{
+  "name": "kiridashi-web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Clip Studio: the screen that plays, checks and exports every line of a movie by character.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
+  },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
+  "dependencies": {
+    "@kiridashi/core": "workspace:*",
+    "@r_masseater/dorvelin": "catalog:",
+    "@r_masseater/plover": "catalog:",
+    "effect": "catalog:stack",
+    "lucide": "catalog:"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:stack",
+    "@alchemy.run/cloudflare-runtime": "catalog:stack",
+    "@effect/platform-node": "catalog:",
+    "@effect/vitest": "catalog:",
+    "@expo-google-fonts/noto-sans-jp": "catalog:",
+    "@fontsource-variable/noto-sans-jp": "catalog:",
+    "@r_masseater/msch": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "alchemy": "catalog:stack",
+    "dejavu-fonts-ttf": "catalog:",
+    "kiridashi-server": "workspace:*",
+    "playwright": "catalog:",
+    "srvx": "catalog:",
+    "typescript": "catalog:stack",
+    "vite": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

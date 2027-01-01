@@ -1,0 +1,29 @@
+{
+  "name": "@kiridashi/resolver",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Names the speakers and corrects the transcripts of a video with Claude, from text alone.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./scripted-session": "./src/scripted-session.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "catalog:",
+    "@anthropic-ai/sdk": "catalog:",
+    "@kiridashi/core": "workspace:*",
+    "@kiridashi/executor": "workspace:*",
+    "@modelcontextprotocol/sdk": "catalog:",
+    "effect": "catalog:stack",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@r_masseater/msch": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

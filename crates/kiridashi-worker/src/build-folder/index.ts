@@ -1,0 +1,23 @@
+import { Effect, FileSystem, Path, String as Str, pipe } from "effect";
+import { Command } from "effect/cli";
+
+/** @hime5 kiridashi-worker.build-folder.setting */
+const SETTING = '[build]\ntarget-dir = ".cache/target"\n';
+
+/**
+ * @stability unstable
+ * @hime5 kiridashi-worker.build-folder.command
+ */
+export const command = Command.make(
+  "build-folder",
+  {},
+  Effect.fn(function* keepBuildFolder() {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const config = path.join(import.meta.dirname, "../../../..", ".cargo", "config.toml");
+    const settings = yield* fs.readFileString(config);
+    if (!pipe(settings, Str.includes(SETTING))) {
+      yield* fs.writeFileString(config, `${SETTING}\n${settings}`);
+    }
+  }),
+);

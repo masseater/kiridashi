@@ -1,0 +1,25 @@
+{
+  "name": "kiridashi-worker",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The Rust inference worker of kiridashi and the generator of its IPC types.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
+  },
+  "scripts": {
+    "prepare": "vp run build-folder"
+  },
+  "devDependencies": {
+    "@effect/platform-node-shared": "catalog:",
+    "@kiridashi/core": "workspace:*",
+    "@r_masseater/msch": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
+    "@r_masseater/schema-bindings": "catalog:",
+    "@vscode/tree-sitter-wasm": "catalog:",
+    "effect": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  }
+}

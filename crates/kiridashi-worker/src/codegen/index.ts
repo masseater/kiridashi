@@ -1,0 +1,67 @@
+import {
+  AvatarSlot,
+  DetectVadResult,
+  EmbedManifest,
+  EmbedResult,
+  ProbeManifest,
+  ProbeResult,
+  SeparateManifest,
+  SeparateResult,
+  SliceManifest,
+  SliceResult,
+  SliceVideoManifest,
+  SliceVideoResult,
+  SpeechIsland,
+  TranscribeAsrResult,
+  TranscribedSegment,
+  TranscribeManifest,
+  UtteranceSpan,
+  VlmAskManifest,
+  VlmAskResult,
+  VlmManifest,
+  VlmModelTier,
+  VlmObservation,
+  VlmResult,
+  WhisperVariant,
+  WordTiming,
+  WorkerStdoutEvent,
+} from "@kiridashi/core";
+import { generates, rust } from "@r_masseater/schema-bindings";
+
+/**
+ * @stability unstable
+ * @hime5 kiridashi-worker.codegen.command
+ */
+export const command = generates("codegen", [
+  rust({
+    output: new URL("../protocol.rs", import.meta.url),
+    types: {
+      AvatarSlot,
+      DetectVadResult,
+      EmbedManifest,
+      EmbedResult,
+      ProbeManifest,
+      ProbeResult,
+      SeparateManifest,
+      SeparateResult,
+      SliceManifest,
+      SliceResult,
+      SliceVideoManifest,
+      SliceVideoResult,
+      SpeechIsland,
+      TranscribeAsrResult,
+      TranscribeManifest,
+      TranscribedSegment,
+      UtteranceSpan,
+      VlmAskManifest,
+      VlmAskResult,
+      VlmManifest,
+      VlmModelTier,
+      VlmObservation,
+      VlmResult,
+      WhisperVariant,
+      WordTiming,
+      WorkerStdoutEvent,
+    },
+  }),
+]);
