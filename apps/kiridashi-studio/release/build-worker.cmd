@@ -19,8 +19,8 @@ set "RUSTFLAGS=-L native=%CUDA_HOME%\lib\x64 -C link-arg=/DELAYLOAD:nvcuda.dll -
 set "CMAKE_GENERATOR=Ninja Multi-Config"
 if not defined LIBCLANG_PATH set "LIBCLANG_PATH=%ProgramFiles%\LLVM\bin"
 
-cargo build --release --locked -p kiridashi-worker --features cuda || exit /b 1
-
 if not exist "%RUNTIME%" mkdir "%RUNTIME%"
-copy /y "%VCToolsRedistDir%x64\Microsoft.VC143.CRT\*.dll" "%RUNTIME%" || exit /b 1
-copy /y "%VCToolsRedistDir%x64\Microsoft.VC143.OpenMP\*.dll" "%RUNTIME%" || exit /b 1
+for /d %%v in ("%VS%\VC\Redist\MSVC\14.*") do for /d %%d in ("%%v\x64\Microsoft.VC*.CRT" "%%v\x64\Microsoft.VC*.OpenMP") do copy /y "%%d\*.dll" "%RUNTIME%"
+for %%f in (msvcp140 vcomp140 vcruntime140 vcruntime140_1) do if not exist "%RUNTIME%\%%f.dll" exit /b 1
+
+cargo build --release --locked -p kiridashi-worker --features cuda || exit /b 1
