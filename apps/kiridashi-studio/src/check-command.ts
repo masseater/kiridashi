@@ -48,7 +48,10 @@ export const command = Command.make(
     yield* run(path.join(app, "bin", "kiridashi-worker.exe"), ["--help"], { show: true });
     yield* run(path.join(app, "bin", "llama", "llama-server.exe"), ["--version"], { show: true });
     yield* launched(app);
-    const hasStarted = yield* isServing(HttpClient.get(ADDRESS), { timeout: "5 minutes" });
+    const hasStarted = yield* isServing(HttpClient.get(ADDRESS), {
+      timeout: "5 minutes",
+      poll: "1 second",
+    });
     if (!hasStarted) {
       return yield* NotStarted.make({ message: `${ADDRESS} が応答しない` });
     }
