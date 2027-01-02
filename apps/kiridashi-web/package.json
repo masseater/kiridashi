@@ -12,7 +12,7 @@
     "prepare": "vp test list --filesOnly"
   },
   "dependencies": {
-    "@kiridashi/core": "workspace:*",
+    "@kiridashi/studio-schema": "workspace:*",
     "@r_masseater/dorvelin": "catalog:",
     "@r_masseater/plover": "catalog:",
     "effect": "catalog:stack",

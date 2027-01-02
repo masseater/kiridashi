@@ -1,5 +1,5 @@
-import type { CharacterId } from "@kiridashi/core";
 import { resolverFailed } from "@kiridashi/resolver";
+import type { CharacterId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, Ref, pipe } from "effect";
 
 import type { Character } from "#/db/index.ts";

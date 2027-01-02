@@ -1,4 +1,4 @@
-import { AppRouting, DEFAULT_STAGE_ROUTING } from "@kiridashi/core";
+import { AppRouting, DEFAULT_STAGE_ROUTING } from "@kiridashi/studio-schema";
 import { Effect, Option, Schema, Struct, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 

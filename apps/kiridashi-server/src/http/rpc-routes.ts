@@ -1,3 +1,4 @@
+import { authStatus } from "@kiridashi/executor";
 import {
   DroppedFile,
   LocatedFile,
@@ -6,8 +7,7 @@ import {
   StudioOverview,
   VideoId,
   VideoLedger,
-} from "@kiridashi/core";
-import { authStatus } from "@kiridashi/executor";
+} from "@kiridashi/studio-schema";
 import { Effect, Layer, Schema, Stream, pipe } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 

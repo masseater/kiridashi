@@ -42,7 +42,7 @@ const STATEMENTS = [
   character_id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   is_provisional_name INTEGER NOT NULL CHECK (is_provisional_name IN (0, 1)),
-  is_core_character INTEGER NOT NULL DEFAULT 1 CHECK (is_core_character IN (0, 1)),
+  is_main_character INTEGER NOT NULL DEFAULT 1 CHECK (is_main_character IN (0, 1)),
   scope_video_id TEXT REFERENCES videos(video_id) ON DELETE CASCADE,
   avatar_blob_id TEXT,
   persona_notes TEXT NOT NULL DEFAULT '',
@@ -51,7 +51,7 @@ const STATEMENTS = [
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 ) STRICT`,
-  `CREATE INDEX IF NOT EXISTS idx_characters_core ON characters(is_core_character, scope_video_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_characters_main ON characters(is_main_character, scope_video_id)`,
   `CREATE TABLE IF NOT EXISTS vad_islands (
   island_id TEXT PRIMARY KEY,
   video_id TEXT NOT NULL REFERENCES videos(video_id) ON DELETE CASCADE,
@@ -88,7 +88,7 @@ const STATEMENTS = [
   voice_embedding BLOB,
   embedding_dim INTEGER,
   raw_cluster_id TEXT,
-  cluster_tier TEXT CHECK (cluster_tier IN ('CORE', 'LOCAL_MOB', 'OUTLIER')),
+  cluster_tier TEXT CHECK (cluster_tier IN ('MAIN', 'LOCAL_MOB', 'OUTLIER')),
   vlm_required INTEGER NOT NULL DEFAULT 0 CHECK (vlm_required IN (0, 1)),
   vlm_observation_json TEXT,
   character_id TEXT REFERENCES characters(character_id) ON DELETE SET NULL,

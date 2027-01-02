@@ -1,5 +1,5 @@
-import { Blake3Hex, ONE, SCENE_DURATION_MS, VideoId, ZERO } from "@kiridashi/core";
-import type { ProbeResult } from "@kiridashi/core";
+import { Blake3Hex, ONE, SCENE_DURATION_MS, VideoId, ZERO } from "@kiridashi/studio-schema";
+import type { ProbeResult } from "@kiridashi/studio-schema";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { Video } from "#/pipeline/index.ts";

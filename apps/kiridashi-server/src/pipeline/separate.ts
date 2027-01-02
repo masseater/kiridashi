@@ -1,3 +1,4 @@
+import { inputReference, outputReference } from "@kiridashi/executor";
 import {
   VIDEO_STATUS,
   STAGE,
@@ -5,8 +6,7 @@ import {
   SeparateManifest,
   SeparateResult,
   ZERO,
-} from "@kiridashi/core";
-import { inputReference, outputReference } from "@kiridashi/executor";
+} from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Schema } from "effect";
 
 import { atomically, insertChunk } from "#/db/index.ts";

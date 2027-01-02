@@ -1,4 +1,4 @@
-import { ProbeResult, VideoId, ZERO } from "@kiridashi/core";
+import { ProbeResult, VideoId, ZERO } from "@kiridashi/studio-schema";
 import { Effect, FileSystem, Option, Path, pipe } from "effect";
 
 import {

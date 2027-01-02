@@ -1,7 +1,7 @@
 import type { layer as NodeServicesLive } from "@effect/platform-node/NodeServices";
 import type { Vitest } from "@effect/vitest";
-import { VideoLedger } from "@kiridashi/core";
-import type { StudioCommand } from "@kiridashi/core";
+import { VideoLedger } from "@kiridashi/studio-schema";
+import type { StudioCommand } from "@kiridashi/studio-schema";
 import { Effect, Schema, pipe } from "effect";
 import type { Layer } from "effect";
 

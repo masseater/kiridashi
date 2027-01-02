@@ -1,4 +1,4 @@
-import { ONE } from "@kiridashi/core";
+import { ONE } from "@kiridashi/studio-schema";
 import { Array as Arr, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
 import type { Character, Utterance, VideoText, Voices } from "./resolver-ledger.ts";
@@ -130,13 +130,13 @@ const clusterBrief = (
   };
 };
 
-const coreClusters = (
+const mainClusters = (
   utterances: readonly Utterance[],
   voices: Voices,
 ): readonly ClusterWithVoice[] =>
   pipe(
     utterances,
-    Arr.filter(({ clusterTier, isDiscarded }) => clusterTier === "CORE" && !isDiscarded),
+    Arr.filter(({ clusterTier, isDiscarded }) => clusterTier === "MAIN" && !isDiscarded),
     Arr.groupBy(({ rawClusterId }) => rawClusterId ?? ""),
     Rec.toEntries,
     Arr.map(([id, lines]) => ({ id, lines, voice: clusterVoice(utterances, voices, id) })),
@@ -145,9 +145,9 @@ const coreClusters = (
 export const castBrief = ({ utterances, characters }: VideoText, voices: Voices): CastBrief => {
   const known = pipe(
     characters,
-    Arr.filter(({ isCoreCharacter }) => isCoreCharacter),
+    Arr.filter(({ isMainCharacter }) => isMainCharacter),
   );
-  const clusters = coreClusters(utterances, voices);
+  const clusters = mainClusters(utterances, voices);
   return {
     clusters: pipe(
       clusters,

@@ -1,5 +1,5 @@
-import type { UtteranceRecord } from "@kiridashi/core";
-import { CharacterId } from "@kiridashi/core";
+import type { UtteranceRecord } from "@kiridashi/studio-schema";
+import { CharacterId } from "@kiridashi/studio-schema";
 import { Array as Arr, Schema, String as Str, pipe } from "effect";
 
 export type Line = typeof UtteranceRecord.Type;

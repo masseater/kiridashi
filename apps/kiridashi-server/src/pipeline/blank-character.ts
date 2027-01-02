@@ -1,4 +1,4 @@
-import { CharacterId, ZERO } from "@kiridashi/core";
+import { CharacterId, ZERO } from "@kiridashi/studio-schema";
 import { Effect, Option } from "effect";
 
 import { now } from "#/db/index.ts";
@@ -15,7 +15,7 @@ export const blankCharacter = Effect.fn(function* blankCharacter({ videoId }: Re
     characterId: CharacterId.make(`chr_${ulid}`),
     name: "",
     isProvisionalName: true,
-    isCoreCharacter: true,
+    isMainCharacter: true,
     scopeVideoId: videoId,
     avatarBlobId: Option.getOrNull(Option.none()),
     personaNotes: "",

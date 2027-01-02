@@ -37,10 +37,10 @@ export const VlmObservation = Schema.Struct({
 export const AssignmentSource = Schema.Literals(["agent", "user"]);
 
 /** @hime5 kiridashi.domain.cluster-tier */
-export const CLUSTER_TIER = { core: "CORE", localMob: "LOCAL_MOB", outlier: "OUTLIER" } as const;
+export const CLUSTER_TIER = { main: "MAIN", localMob: "LOCAL_MOB", outlier: "OUTLIER" } as const;
 
 export const ClusterTier = Schema.Literals([
-  CLUSTER_TIER.core,
+  CLUSTER_TIER.main,
   CLUSTER_TIER.localMob,
   CLUSTER_TIER.outlier,
 ]);
@@ -96,7 +96,7 @@ export const CharacterRecord = Schema.Struct({
   characterId: CharacterId,
   name: Schema.NonEmptyString,
   isProvisionalName: Schema.Boolean,
-  isCoreCharacter: Schema.Boolean,
+  isMainCharacter: Schema.Boolean,
   scopeVideoId: Schema.NullOr(VideoId),
   avatarBlobId: Schema.NullOr(AvatarBlobId),
   personaNotes: Schema.String,

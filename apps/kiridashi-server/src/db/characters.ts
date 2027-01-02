@@ -1,5 +1,5 @@
-import { VoiceClustering, CharacterRecord, UtteranceRecord } from "@kiridashi/core";
-import type { CharacterId, VideoId } from "@kiridashi/core";
+import { VoiceClustering, CharacterRecord, UtteranceRecord } from "@kiridashi/studio-schema";
+import type { CharacterId, VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Schema, Struct, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 
@@ -16,7 +16,7 @@ type Id = typeof CharacterId.Type;
 const CharacterRow = Schema.Struct({
   ...CharacterRecord.fields,
   isProvisionalName: Schema.BooleanFromBit,
-  isCoreCharacter: Schema.BooleanFromBit,
+  isMainCharacter: Schema.BooleanFromBit,
 });
 
 /** @stability unstable */
@@ -35,7 +35,7 @@ export const listCharacters = Effect.fn(function* listCharacters(videoId: typeof
   return yield* readAll(
     CharacterRow,
     sql`SELECT * FROM characters
-      WHERE is_core_character = 1 OR scope_video_id = ${videoId} ORDER BY created_at, character_id`,
+      WHERE is_main_character = 1 OR scope_video_id = ${videoId} ORDER BY created_at, character_id`,
   );
 });
 
@@ -71,7 +71,7 @@ export const readCharacterVoices = Effect.fn(function* readCharacterVoices(
   const rows = yield* readAll(
     CentroidRow,
     sql`SELECT character_id, voice_centroid FROM characters
-      WHERE voice_centroid IS NOT NULL AND (is_core_character = 1 OR scope_video_id = ${videoId})`,
+      WHERE voice_centroid IS NOT NULL AND (is_main_character = 1 OR scope_video_id = ${videoId})`,
   );
   return pipe(
     rows,
@@ -102,7 +102,7 @@ export const refreshCentroid = Effect.fn(function* refreshCentroid(characterId: 
     sql`SELECT voice_embedding AS embedding, start_ms, end_ms, is_overlapped, is_discarded,
         assignment_source, confidence
       FROM utterances JOIN characters USING (character_id)
-      WHERE character_id = ${characterId} AND is_core_character = 1 AND voice_embedding IS NOT NULL
+      WHERE character_id = ${characterId} AND is_main_character = 1 AND voice_embedding IS NOT NULL
       ORDER BY video_id, start_ms`,
   );
   const { centroid, sampleCount } = VoiceClustering.recomputeCharacterCentroid(

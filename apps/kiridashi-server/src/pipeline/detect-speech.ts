@@ -1,5 +1,5 @@
-import { DetectVadResult, SCENE_SILENCE_MS } from "@kiridashi/core";
-import type { TranscribeManifest, VideoId } from "@kiridashi/core";
+import { DetectVadResult, SCENE_SILENCE_MS } from "@kiridashi/studio-schema";
+import type { TranscribeManifest, VideoId } from "@kiridashi/studio-schema";
 import { Effect } from "effect";
 
 import { Blob, pathOfBlob } from "#/storage/index.ts";

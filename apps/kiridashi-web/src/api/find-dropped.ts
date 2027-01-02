@@ -1,4 +1,4 @@
-import { DroppedFile, LocatedFile } from "@kiridashi/core";
+import { DroppedFile, LocatedFile } from "@kiridashi/studio-schema";
 import { withHttpClient } from "@r_masseater/plover";
 import { Effect, pipe } from "effect";
 import { Command } from "effect/ui";

@@ -1,4 +1,4 @@
-import type { VideoId } from "@kiridashi/core";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Record as Rec, pipe } from "effect";
 
 import { readCharacterVoices, readUtteranceVoices } from "#/db/index.ts";

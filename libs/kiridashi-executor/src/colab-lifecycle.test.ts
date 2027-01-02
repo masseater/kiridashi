@@ -1,8 +1,8 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { layerWebSocketConstructor } from "@effect/platform-node/NodeSocket";
 import { expect, layer } from "@effect/vitest";
-import { ONE, ZERO } from "@kiridashi/core";
-import type { AppRouting } from "@kiridashi/core";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
+import type { AppRouting } from "@kiridashi/studio-schema";
 import {
   Array as Arr,
   Context,

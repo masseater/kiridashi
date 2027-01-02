@@ -1,4 +1,4 @@
-import type { ColabGpuTier } from "@kiridashi/core";
+import type { ColabGpuTier } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, Schedule, Schema, String as Str, pipe } from "effect";
 import { SecureRandom } from "effect/crypto";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";

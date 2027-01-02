@@ -1,5 +1,5 @@
-import { VlmAskResult } from "@kiridashi/core";
 import { StageExecutor, inputReference } from "@kiridashi/executor";
+import { VlmAskResult } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
 import { ROW_COLUMNS, dialogueRows, dialogueWindow, unassignedIn } from "./dialogue.ts";
@@ -88,7 +88,7 @@ export const upsertCharacter = Effect.fn(function* upsertCharacter(
     characterId: Option.fromUndefinedOr(input.characterId),
     name: input.name,
     isProvisionalName: input.isProvisionalName,
-    isCoreCharacter: input.isCoreCharacter,
+    isMainCharacter: input.isMainCharacter,
     personaNotes: input.personaNotes,
     avatarSourceUtteranceId: Option.fromUndefinedOr(input.avatarSourceUtteranceId),
   });

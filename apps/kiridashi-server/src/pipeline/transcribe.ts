@@ -1,6 +1,11 @@
-import { VIDEO_STATUS, STAGE, TranscribeAsrResult, TranscribeManifest } from "@kiridashi/core";
-import type { TranscribedSegment } from "@kiridashi/core";
 import { inputReference } from "@kiridashi/executor";
+import {
+  VIDEO_STATUS,
+  STAGE,
+  TranscribeAsrResult,
+  TranscribeManifest,
+} from "@kiridashi/studio-schema";
+import type { TranscribedSegment } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, String as Str, pipe } from "effect";
 
 import { Blob } from "#/storage/index.ts";

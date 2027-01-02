@@ -1,4 +1,4 @@
-import { BackendKind, GpuStageName, NonNegativeMs } from "@kiridashi/core";
+import { BackendKind, GpuStageName, NonNegativeMs } from "@kiridashi/studio-schema";
 import { Context, Schema } from "effect";
 import type { Effect } from "effect";
 

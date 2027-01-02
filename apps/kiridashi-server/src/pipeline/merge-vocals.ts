@@ -1,5 +1,5 @@
-import { SeparateResult } from "@kiridashi/core";
-import type { SeparateManifest } from "@kiridashi/core";
+import { SeparateResult } from "@kiridashi/studio-schema";
+import type { SeparateManifest } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect } from "effect";
 
 import {

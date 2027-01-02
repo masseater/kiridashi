@@ -1,4 +1,4 @@
-import { BackendKind, GpuStageName } from "@kiridashi/core";
+import { BackendKind, GpuStageName } from "@kiridashi/studio-schema";
 import { Schema } from "effect";
 
 /** @hime5 kiridashi.executor.stage-tagged-error */

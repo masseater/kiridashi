@@ -1,5 +1,5 @@
-import { TWO, UtteranceId } from "@kiridashi/core";
-import type { SceneChunkRecord, TranscribedSegment } from "@kiridashi/core";
+import { TWO, UtteranceId } from "@kiridashi/studio-schema";
+import type { SceneChunkRecord, TranscribedSegment } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { countUtterances, insertUtterance, listScenes } from "#/db/index.ts";

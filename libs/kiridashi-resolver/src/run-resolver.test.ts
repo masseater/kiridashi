@@ -1,6 +1,6 @@
 import { expect, layer } from "@effect/vitest";
-import { ONE, TWO, ZERO } from "@kiridashi/core";
 import { StageExecutor } from "@kiridashi/executor";
+import { ONE, TWO, ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Layer, MutableList, Ref, String as Str, pipe } from "effect";
 
 import {
@@ -37,7 +37,7 @@ const register = (name: string): ToolCall => ({
   arguments: {
     name,
     isProvisionalName: true,
-    isCoreCharacter: true,
+    isMainCharacter: true,
     personaNotes: "一人称は「わし」",
   },
 });

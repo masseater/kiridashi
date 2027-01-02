@@ -1,4 +1,4 @@
-import { ExportZipRequest } from "@kiridashi/core";
+import { ExportZipRequest } from "@kiridashi/studio-schema";
 import { withHttpClient } from "@r_masseater/plover";
 import { Effect, Schema, pipe } from "effect";
 import { Command } from "effect/ui";

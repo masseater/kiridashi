@@ -1,5 +1,5 @@
-import { PaddingClamp } from "@kiridashi/core";
-import type { StudioCommand, StudioOverview, VideoLedger } from "@kiridashi/core";
+import { PaddingClamp } from "@kiridashi/studio-schema";
+import type { StudioCommand, StudioOverview, VideoLedger } from "@kiridashi/studio-schema";
 import { Array as Arr, Match, Option, Predicate, pipe } from "effect";
 
 import type { Line } from "./line-filter.ts";

@@ -1,4 +1,4 @@
-import { EXPORT_FORMAT, ZERO } from "@kiridashi/core";
+import { EXPORT_FORMAT, ZERO } from "@kiridashi/studio-schema";
 import { verbatim } from "@r_masseater/plover";
 import {
   Button,

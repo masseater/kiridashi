@@ -1,5 +1,5 @@
-import { UtteranceRecord, VlmObservation, ZERO } from "@kiridashi/core";
-import type { CharacterId, UtteranceId, VideoId, VoiceClustering } from "@kiridashi/core";
+import { UtteranceRecord, VlmObservation, ZERO } from "@kiridashi/studio-schema";
+import type { CharacterId, UtteranceId, VideoId, VoiceClustering } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, Schema, Struct, pipe } from "effect";
 import { SqlClient } from "effect/sql";
 import type { Statement } from "effect/sql";

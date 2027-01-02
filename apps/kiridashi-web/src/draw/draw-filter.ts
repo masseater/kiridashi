@@ -1,4 +1,4 @@
-import { EXPORT_FORMAT, ONE } from "@kiridashi/core";
+import { EXPORT_FORMAT, ONE } from "@kiridashi/studio-schema";
 import type { searchSelectEvents } from "@r_masseater/dorvelin";
 import { valuesIn } from "@r_masseater/dorvelin";
 import { verbatim } from "@r_masseater/plover";

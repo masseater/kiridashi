@@ -1,4 +1,4 @@
-import { ONE } from "@kiridashi/core";
+import { ONE } from "@kiridashi/studio-schema";
 import { Option, pipe } from "effect";
 
 import type { MessageOf } from "./studio-message.ts";

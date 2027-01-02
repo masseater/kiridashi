@@ -49,5 +49,5 @@ export const clampPadding = (input: ClampInput): ClampedRange => {
   return { clampedStartMs, clampedEndMs: Num.max(clampedStartMs + MINIMUM_CLIP_MS, paddedEndMs) };
 };
 
-/** @hime5 kiridashi.core.padding-clamp */
+/** @hime5 kiridashi.studio-schema.padding-clamp */
 export const PaddingClamp = { clampPadding };

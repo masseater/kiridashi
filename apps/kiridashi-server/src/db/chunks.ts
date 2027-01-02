@@ -4,8 +4,8 @@ import {
   NonNegativeMs,
   PipelineChunkRecord,
   StageName,
-} from "@kiridashi/core";
-import type { VideoId } from "@kiridashi/core";
+} from "@kiridashi/studio-schema";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Effect, Option, Schema } from "effect";
 import { SqlClient } from "effect/sql";
 

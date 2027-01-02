@@ -1,6 +1,6 @@
 import { expect, layer } from "@effect/vitest";
-import { ONE, ZERO } from "@kiridashi/core";
 import { StageExecutor } from "@kiridashi/executor";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Layer, Option, pipe } from "effect";
 
 import { LINES, VIDEO, VOICES, lineId, memoryLedger } from "#/testing/index.ts";
@@ -69,7 +69,7 @@ layer(machine)("the tools Claude can call", (it) => {
       const answer = yield* answerTo("upsert_character", {
         name: "SPEAKER_01",
         isProvisionalName: true,
-        isCoreCharacter: true,
+        isMainCharacter: true,
         personaNotes: "",
       });
 

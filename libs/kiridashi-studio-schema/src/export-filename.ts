@@ -101,5 +101,5 @@ export const exportFilename = (target: ExportTarget): ExportPath => {
   };
 };
 
-/** @hime5 kiridashi.core.export-filename */
+/** @hime5 kiridashi.studio-schema.export-filename */
 export const ExportFilename = { exportFilename };

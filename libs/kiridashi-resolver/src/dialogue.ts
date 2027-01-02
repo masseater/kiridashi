@@ -1,4 +1,4 @@
-import { ONE, ZERO } from "@kiridashi/core";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Option, Predicate, Record as Rec, String as Str, pipe } from "effect";
 import type { Schema } from "effect";
 
@@ -74,7 +74,7 @@ export const inScope = ({ sceneId }: ResolveScope, utterance: Utterance): boolea
   );
 
 const mustBeNamed = ({ sceneId }: ResolveScope, { clusterTier }: Utterance): boolean =>
-  Option.isSome(sceneId) || clusterTier === "CORE";
+  Option.isSome(sceneId) || clusterTier === "MAIN";
 
 export const unassignedIn = (
   scope: ResolveScope,

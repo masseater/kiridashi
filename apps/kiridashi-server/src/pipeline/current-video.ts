@@ -1,4 +1,4 @@
-import type { VideoId } from "@kiridashi/core";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Context, Option } from "effect";
 
 /** @hime5 kiridashi.pipeline.current-video */

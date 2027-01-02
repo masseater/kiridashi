@@ -1,5 +1,5 @@
-import { ONE, SCENE_DURATION_MS, TWO } from "@kiridashi/core";
-import type { VideoId } from "@kiridashi/core";
+import { ONE, SCENE_DURATION_MS, TWO } from "@kiridashi/studio-schema";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Effect } from "effect";
 
 import { Blob, pathOfBlob } from "#/storage/index.ts";

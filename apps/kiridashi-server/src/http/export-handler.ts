@@ -1,4 +1,4 @@
-import { ExportZipRequest } from "@kiridashi/core";
+import { ExportZipRequest } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, FileSystem, Stream, String as Str, pipe } from "effect";
 import { Zip } from "effect/encoding";
 import { HttpServerRequest, HttpServerResponse } from "effect/http";

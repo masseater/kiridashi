@@ -1,11 +1,11 @@
+import { workerFailed } from "@kiridashi/executor";
 import {
   ProbeManifest,
   SeparateManifest,
   SliceManifest,
   SliceVideoManifest,
   ONE,
-} from "@kiridashi/core";
-import { workerFailed } from "@kiridashi/executor";
+} from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, FileSystem, Layer, Path, Schema, pipe } from "effect";
 import type { PlatformError } from "effect";
 

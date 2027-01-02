@@ -1,4 +1,4 @@
-import { ONE } from "@kiridashi/core";
+import { ONE } from "@kiridashi/studio-schema";
 import { Array as Arr, pipe } from "effect";
 
 import { PIN_COUNT } from "#/lines/index.ts";

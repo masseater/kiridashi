@@ -1,4 +1,4 @@
-import { StudioCommand, VideoId } from "@kiridashi/core";
+import { StudioCommand, VideoId } from "@kiridashi/studio-schema";
 import { withHttpClient } from "@r_masseater/plover";
 import { Effect, Option, Schema, pipe } from "effect";
 import { Command } from "effect/ui";

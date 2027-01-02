@@ -1,4 +1,4 @@
-import { ONE, TWO } from "@kiridashi/core";
+import { ONE, TWO } from "@kiridashi/studio-schema";
 import {
   Array as Arr,
   Effect,
@@ -55,7 +55,7 @@ const tables = Effect.gen(function* tables_() {
       vlm_observation_json, character_id, assignment_source, confidence, vocal_ready, thumb_ready, clip_cache_ready
     FROM utterances ORDER BY utterance_index`;
   const characters =
-    yield* sql`SELECT character_id, name, is_provisional_name, is_core_character, scope_video_id,
+    yield* sql`SELECT character_id, name, is_provisional_name, is_main_character, scope_video_id,
       avatar_blob_id, persona_notes, replace(lower(hex(voice_centroid)), '0', '.') AS centroid, voice_sample_count
     FROM characters ORDER BY (SELECT MIN(utterance_index) FROM utterances
       WHERE utterances.character_id = characters.character_id), name`;

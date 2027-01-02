@@ -1,5 +1,5 @@
-import type { VideoId } from "@kiridashi/core";
-import { VIDEO_STATUS, ONE } from "@kiridashi/core";
+import type { VideoId } from "@kiridashi/studio-schema";
+import { VIDEO_STATUS, ONE } from "@kiridashi/studio-schema";
 import { Context, Effect, FiberMap, Layer, Option, Semaphore, pipe } from "effect";
 
 import { atomically, rewindRunningOf, setVideoStatus } from "#/db/index.ts";

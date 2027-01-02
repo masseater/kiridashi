@@ -11,7 +11,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@kiridashi/core": "workspace:*",
+    "@kiridashi/studio-schema": "workspace:*",
     "effect": "catalog:stack"
   },
   "devDependencies": {

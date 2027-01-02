@@ -25,7 +25,7 @@ import {
   WhisperVariant,
   WordTiming,
   WorkerStdoutEvent,
-} from "@kiridashi/core";
+} from "@kiridashi/studio-schema";
 import { generates, rust } from "@r_masseater/schema-bindings";
 
 /**

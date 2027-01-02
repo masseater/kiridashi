@@ -1,4 +1,4 @@
-import { ONE, TWO, ZERO } from "@kiridashi/core";
+import { ONE, TWO, ZERO } from "@kiridashi/studio-schema";
 import { themeColors } from "@r_masseater/plover/ui";
 import { Array as Arr, Effect, Number as Num, Schema, Stream, pipe } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";

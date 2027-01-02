@@ -1,4 +1,4 @@
-import type { VideoId } from "@kiridashi/core";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Context, Effect, FiberSet, Layer, pipe } from "effect";
 
 import { atomically, findVideo, listUtterances } from "#/db/index.ts";

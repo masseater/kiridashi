@@ -1,4 +1,4 @@
-import { ZERO } from "@kiridashi/core";
+import { ZERO } from "@kiridashi/studio-schema";
 import { Effect, Number as Num, Option, Schedule, pipe } from "effect";
 
 import { MediaRefused } from "./media-refused.ts";

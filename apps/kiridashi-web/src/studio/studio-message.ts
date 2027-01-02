@@ -6,7 +6,7 @@ import {
   GpuStageName,
   UtteranceId,
   VideoId,
-} from "@kiridashi/core";
+} from "@kiridashi/studio-schema";
 import { Schema } from "effect";
 import { UiSchema } from "effect/ui";
 

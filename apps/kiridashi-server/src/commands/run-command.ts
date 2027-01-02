@@ -1,4 +1,4 @@
-import type { StudioCommand } from "@kiridashi/core";
+import type { StudioCommand } from "@kiridashi/studio-schema";
 import { Effect, Match } from "effect";
 
 import { saveSettings } from "#/db/index.ts";

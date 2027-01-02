@@ -1,4 +1,10 @@
-import { CharacterDisplayName, CharacterId, ONE, UnitScore, UtteranceId } from "@kiridashi/core";
+import {
+  CharacterDisplayName,
+  CharacterId,
+  ONE,
+  UnitScore,
+  UtteranceId,
+} from "@kiridashi/studio-schema";
 import { Schema } from "effect";
 
 /** @hime5 kiridashi.resolver.limits */
@@ -37,7 +43,7 @@ export const UpsertCharacterInput = Schema.Struct({
   characterId: Schema.optionalKey(CharacterId),
   name: CharacterDisplayName,
   isProvisionalName: Schema.Boolean,
-  isCoreCharacter: Schema.Boolean,
+  isMainCharacter: Schema.Boolean,
   personaNotes: Schema.String,
   avatarSourceUtteranceId: Schema.optionalKey(UtteranceId),
 });

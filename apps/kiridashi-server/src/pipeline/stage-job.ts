@@ -1,6 +1,6 @@
-import { ONE, TWO } from "@kiridashi/core";
-import type { ExecutedBackend, GpuStageName } from "@kiridashi/core";
 import { StageExecutor } from "@kiridashi/executor";
+import { ONE, TWO } from "@kiridashi/studio-schema";
+import type { ExecutedBackend, GpuStageName } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, FileSystem, Option, Record as Rec, Schema, pipe } from "effect";
 import type { Scope } from "effect";
 

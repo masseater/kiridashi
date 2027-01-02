@@ -1,4 +1,4 @@
-import { ONE, ZERO } from "@kiridashi/core";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, FileSystem, Option, String as Str, pipe } from "effect";
 import { HttpServerRequest, HttpServerResponse } from "effect/http";
 

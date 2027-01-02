@@ -1,4 +1,4 @@
-import { ColabGpuTier, GpuStageName } from "@kiridashi/core";
+import { ColabGpuTier, GpuStageName } from "@kiridashi/studio-schema";
 import { verbatim } from "@r_masseater/plover";
 import {
   ButtonLink,

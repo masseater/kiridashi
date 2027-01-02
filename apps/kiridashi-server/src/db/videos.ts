@@ -1,5 +1,5 @@
-import { VideoRecord } from "@kiridashi/core";
-import type { Blake3Hex, VideoId, VideoStageStatus } from "@kiridashi/core";
+import { VideoRecord } from "@kiridashi/studio-schema";
+import type { Blake3Hex, VideoId, VideoStageStatus } from "@kiridashi/studio-schema";
 import { Effect, Option } from "effect";
 import { SqlClient } from "effect/sql";
 

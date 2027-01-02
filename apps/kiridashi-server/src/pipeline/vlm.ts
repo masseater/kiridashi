@@ -1,6 +1,6 @@
-import { VIDEO_STATUS, STAGE, VlmManifest, VlmResult } from "@kiridashi/core";
-import type { VideoId } from "@kiridashi/core";
 import { inputReference } from "@kiridashi/executor";
+import { VIDEO_STATUS, STAGE, VlmManifest, VlmResult } from "@kiridashi/studio-schema";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { changeUtterance, readUtterances } from "#/db/index.ts";

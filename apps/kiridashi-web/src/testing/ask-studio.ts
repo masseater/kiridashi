@@ -1,4 +1,4 @@
-import { StudioOverview, VideoLedger } from "@kiridashi/core";
+import { StudioOverview, VideoLedger } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 

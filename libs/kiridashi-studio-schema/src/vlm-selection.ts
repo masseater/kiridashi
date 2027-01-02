@@ -8,8 +8,8 @@ import type { BackendKind, ColabGpuTier } from "./routing-schema.ts";
 import { VLM_MODEL } from "./worker-ipc-schema.ts";
 import type { VlmModelTier } from "./worker-ipc-schema.ts";
 
-/** @hime5 kiridashi.vlm.core-representatives */
-const CORE_REPRESENTATIVES = 10;
+/** @hime5 kiridashi.vlm.main-representatives */
+const MAIN_REPRESENTATIVES = 10;
 
 /** @hime5 kiridashi.vlm.mob-representatives */
 const MOB_REPRESENTATIVES = 3;
@@ -78,12 +78,12 @@ const clearestAcrossTime = (members: Utterances, count: number): Utterances => {
 };
 
 const representativesOf = (members: Utterances): Utterances => {
-  const isCore = pipe(
+  const isMain = pipe(
     members,
-    Arr.some(({ clusterTier }) => clusterTier === "CORE"),
+    Arr.some(({ clusterTier }) => clusterTier === "MAIN"),
   );
-  return Bool.match(isCore, {
-    onTrue: () => clearestAcrossTime(members, CORE_REPRESENTATIVES),
+  return Bool.match(isMain, {
+    onTrue: () => clearestAcrossTime(members, MAIN_REPRESENTATIVES),
     onFalse: () => clearest(members, MOB_REPRESENTATIVES),
   });
 };
@@ -197,7 +197,7 @@ export const alignScenesToSilence = (
   );
 };
 
-/** @hime5 kiridashi.core.vlm-selection */
+/** @hime5 kiridashi.studio-schema.vlm-selection */
 export const VlmSelection = {
   coversEveryUtterance,
   vlmModelForVram,

@@ -1,5 +1,5 @@
-import { BACKEND } from "@kiridashi/core";
 import { ResolverLedger } from "@kiridashi/resolver";
+import { BACKEND } from "@kiridashi/studio-schema";
 import { Effect, Ref, pipe } from "effect";
 
 import { keepAvatar } from "./keep-avatar.ts";

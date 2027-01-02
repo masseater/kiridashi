@@ -1,5 +1,5 @@
-import type { ExportFormat } from "@kiridashi/core";
-import { ONE, TWO, ZERO } from "@kiridashi/core";
+import type { ExportFormat } from "@kiridashi/studio-schema";
+import { ONE, TWO, ZERO } from "@kiridashi/studio-schema";
 import { verbatim } from "@r_masseater/plover";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 

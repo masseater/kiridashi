@@ -1,5 +1,5 @@
-import { COLAB_AUTH } from "@kiridashi/core";
-import type { ColabAuthStatus } from "@kiridashi/core";
+import { COLAB_AUTH } from "@kiridashi/studio-schema";
+import type { ColabAuthStatus } from "@kiridashi/studio-schema";
 import { Clock, Duration, Effect, Option, Redacted, Schema, pipe } from "effect";
 import { Digest, SecureRandom } from "effect/crypto";
 import { Base64Url } from "effect/encoding";

@@ -1,5 +1,5 @@
-import { ONE, SliceResult, TWO } from "@kiridashi/core";
-import type { SliceManifest, UtteranceId } from "@kiridashi/core";
+import { ONE, SliceResult, TWO } from "@kiridashi/studio-schema";
+import type { SliceManifest, UtteranceId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Semaphore, pipe } from "effect";
 
 import { changeUtterance, readUtterances } from "#/db/index.ts";

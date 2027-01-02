@@ -1,5 +1,5 @@
-import type { VideoId, VideoStageStatus } from "@kiridashi/core";
-import { ZERO } from "@kiridashi/core";
+import type { VideoId, VideoStageStatus } from "@kiridashi/studio-schema";
+import { ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { stageCounts } from "#/db/index.ts";

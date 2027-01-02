@@ -47,11 +47,11 @@ const askAs = Effect.fn(function* askAs<
 const register = (
   ask: Ask,
   name: string,
-  isCoreCharacter: boolean,
+  isMainCharacter: boolean,
 ): Effect.Effect<typeof Saved.Type, ResolverFailure> =>
   askAs(ask, Saved, {
     name: "upsert_character",
-    arguments: { name, isProvisionalName: true, isCoreCharacter, personaNotes: "" },
+    arguments: { name, isProvisionalName: true, isMainCharacter, personaNotes: "" },
   });
 
 const nameCast = Effect.fn(function* nameCast(ask: Ask, clusters: readonly string[]) {

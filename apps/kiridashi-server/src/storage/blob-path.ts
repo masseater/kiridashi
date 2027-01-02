@@ -1,4 +1,4 @@
-import type { AvatarBlobId, UtteranceId, VideoId } from "@kiridashi/core";
+import type { AvatarBlobId, UtteranceId, VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Data, String as Str, pipe } from "effect";
 
 /** @hime5 kiridashi.storage.pool-path */

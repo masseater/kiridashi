@@ -1,4 +1,4 @@
-import { EXPORT_FORMAT } from "@kiridashi/core";
+import { EXPORT_FORMAT } from "@kiridashi/studio-schema";
 import { verbatim } from "@r_masseater/plover";
 import { Button, ButtonLink, Cluster, Series, Text } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";

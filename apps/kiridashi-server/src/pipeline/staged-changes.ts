@@ -1,4 +1,4 @@
-import type { UtteranceId, VideoId } from "@kiridashi/core";
+import type { UtteranceId, VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, HashMap, Option, pipe } from "effect";
 
 import type { Character, Utterance } from "#/db/index.ts";
@@ -64,26 +64,26 @@ export const withPatch = (
 };
 
 const scopeOf = (
-  isCoreCharacter: boolean,
+  isMainCharacter: boolean,
   videoId: typeof VideoId.Type,
 ): typeof VideoId.Type | null =>
   pipe(
     Option.some(videoId),
-    Option.filter(() => !isCoreCharacter),
+    Option.filter(() => !isMainCharacter),
     Option.getOrNull,
   );
 
 export const draftedCharacter = (
   before: Character,
-  { name, isProvisionalName, isCoreCharacter, personaNotes }: CharacterDraft,
+  { name, isProvisionalName, isMainCharacter, personaNotes }: CharacterDraft,
   videoId: typeof VideoId.Type,
 ): Character => ({
   ...before,
   name,
   isProvisionalName,
-  isCoreCharacter,
+  isMainCharacter,
   personaNotes,
-  scopeVideoId: scopeOf(isCoreCharacter, videoId),
+  scopeVideoId: scopeOf(isMainCharacter, videoId),
 });
 
 const patchedLine = (

@@ -1,5 +1,5 @@
 import { expect, layer } from "@effect/vitest";
-import { ONE, ZERO } from "@kiridashi/core";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
 import { Effect, String as Str, pipe } from "effect";
 import { FetchHttpClient } from "effect/http";
 

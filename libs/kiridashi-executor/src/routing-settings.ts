@@ -1,4 +1,4 @@
-import type { AppRouting, GpuStageName } from "@kiridashi/core";
+import type { AppRouting, GpuStageName } from "@kiridashi/studio-schema";
 import { Context } from "effect";
 import type { Effect } from "effect";
 

@@ -1,4 +1,4 @@
-import type { DroppedFile } from "@kiridashi/core";
+import type { DroppedFile } from "@kiridashi/studio-schema";
 import { Array as Arr, Context, Effect, FileSystem, Option, Path, pipe } from "effect";
 
 import { listVideos } from "#/db/index.ts";

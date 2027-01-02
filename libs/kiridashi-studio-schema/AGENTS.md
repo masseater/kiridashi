@@ -1,4 +1,4 @@
-# @kiridashi/core
+# @kiridashi/studio-schema
 
 Holds every Schema that the studio, the worker and Claude exchange, and the pure calculations on them.
 

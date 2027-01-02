@@ -1,5 +1,5 @@
-import { ONE, ZERO } from "@kiridashi/core";
-import type { DroppedFile, ExportZipRequest, VideoId } from "@kiridashi/core";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
+import type { DroppedFile, ExportZipRequest, VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
 import { linesMatching } from "#/lines/index.ts";

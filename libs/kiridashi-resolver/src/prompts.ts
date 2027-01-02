@@ -34,7 +34,7 @@ export const SCENE_SYSTEM_PROMPT = `${SHARED_RULES}
 話者:
 - hasLipMotion が false の発話は、聞き手の顔や風景に声が重なっていることがあります。映っている人物ではなく、声のクラスタと会話の流れから話し手を決めます。
 - 短い相槌は、前後の掛け合いから決めます。
-- このシーンにしか出ない端役は、isCoreCharacter を false にして登録します。
+- このシーンにしか出ない端役は、isMainCharacter を false にして登録します。
 - 音楽の残響など、発話でないものは DISCARD_NOISE にします。
 校正:
 - correctedTranscript では、同音異義語の変換、固有名詞や専門用語の誤り、不自然な句読点の抜けだけを直します。画面の字幕、名前の表示、人物の名前、作品の文脈を根拠にします。
@@ -44,11 +44,11 @@ export const SCENE_SYSTEM_PROMPT = `${SHARED_RULES}
 const castList = (characters: readonly Character[]): readonly Schema.Json[] =>
   pipe(
     characters,
-    Arr.map(({ characterId, name, isProvisionalName, isCoreCharacter, personaNotes }) => ({
+    Arr.map(({ characterId, name, isProvisionalName, isMainCharacter, personaNotes }) => ({
       characterId,
       name,
       isProvisionalName,
-      isCoreCharacter,
+      isMainCharacter,
       personaNotes,
     })),
   );

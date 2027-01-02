@@ -1,5 +1,5 @@
-import type { VideoId } from "@kiridashi/core";
 import { ResolverLedger, resolverFailed } from "@kiridashi/resolver";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Ref, pipe } from "effect";
 
 import { readVoices } from "./read-voices.ts";

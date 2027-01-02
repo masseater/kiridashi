@@ -1,5 +1,5 @@
-import { VlmSelection, SpeechIsland } from "@kiridashi/core";
-import type { VideoId } from "@kiridashi/core";
+import { VlmSelection, SpeechIsland } from "@kiridashi/studio-schema";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Number as Num, Schema, pipe } from "effect";
 
 import { atomically, insertChunk, insertIsland, listScenes, moveScene } from "#/db/index.ts";

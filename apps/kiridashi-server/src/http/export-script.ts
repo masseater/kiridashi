@@ -1,4 +1,4 @@
-import { UtteranceRecord } from "@kiridashi/core";
+import { UtteranceRecord } from "@kiridashi/studio-schema";
 import { Effect, Schema, pipe } from "effect";
 
 import type { Utterance } from "#/db/index.ts";

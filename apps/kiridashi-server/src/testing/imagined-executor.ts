@@ -1,7 +1,7 @@
-import { EmbedManifest, TranscribeManifest, VlmManifest } from "@kiridashi/core";
-import type { BackendKind } from "@kiridashi/core";
 import type { StageExecutor } from "@kiridashi/executor";
 import { ColabExecutor, LocalExecutor, StagingArea } from "@kiridashi/executor";
+import { EmbedManifest, TranscribeManifest, VlmManifest } from "@kiridashi/studio-schema";
+import type { BackendKind } from "@kiridashi/studio-schema";
 import {
   Array as Arr,
   Effect,
