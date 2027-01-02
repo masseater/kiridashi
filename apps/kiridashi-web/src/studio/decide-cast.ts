@@ -1,4 +1,4 @@
-import { CharacterDisplayName, CharacterId, ONE } from "@kiridashi/core";
+import { CharacterDisplayName, CharacterId, ONE } from "@kiridashi/studio-schema";
 import { Array as Arr, Option, Record as Rec, Result, Schema, String as Str, pipe } from "effect";
 
 import { filledPins, pinnedAt, withPin } from "#/lines/index.ts";

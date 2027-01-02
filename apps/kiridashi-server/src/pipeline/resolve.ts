@@ -1,5 +1,5 @@
-import { VIDEO_STATUS, STAGE, SceneId } from "@kiridashi/core";
 import { resolveCast, resolveScene } from "@kiridashi/resolver";
+import { VIDEO_STATUS, STAGE, SceneId } from "@kiridashi/studio-schema";
 import { Effect, Schema } from "effect";
 
 import { atomically, insertChunk, listScenes } from "#/db/index.ts";

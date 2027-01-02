@@ -1,4 +1,4 @@
-import { StudioOverview } from "@kiridashi/core";
+import { StudioOverview } from "@kiridashi/studio-schema";
 import { withHttpClient } from "@r_masseater/plover";
 import { Query } from "effect/ui";
 

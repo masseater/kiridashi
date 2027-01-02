@@ -1,4 +1,4 @@
-import { CharacterId, ONE } from "@kiridashi/core";
+import { CharacterId, ONE } from "@kiridashi/studio-schema";
 import { Array as Arr, Number as Num, Option, Schema, String as Str, pipe } from "effect";
 
 import { OPEN_FILTER } from "#/lines/index.ts";

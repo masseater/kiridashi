@@ -1,4 +1,4 @@
-import { VoiceClustering, ONE } from "@kiridashi/core";
+import { VoiceClustering, ONE } from "@kiridashi/studio-schema";
 import { Array as Arr, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
 import type { Character, Utterance, VideoText, Voices } from "./resolver-ledger.ts";

@@ -1,4 +1,4 @@
-import type { ColabGpuTier } from "@kiridashi/core";
+import type { ColabGpuTier } from "@kiridashi/studio-schema";
 import { Context } from "effect";
 import type { Effect, Option } from "effect";
 

@@ -1,5 +1,5 @@
-import { ONE, ZERO } from "@kiridashi/core";
-import type { CharacterRecord } from "@kiridashi/core";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
+import type { CharacterRecord } from "@kiridashi/studio-schema";
 import { Array as Arr, Option, Order, Record as Rec, String as Str, pipe } from "effect";
 
 import type { Ledger } from "./apply-command.ts";

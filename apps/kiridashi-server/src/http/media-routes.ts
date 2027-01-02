@@ -1,4 +1,4 @@
-import { AvatarBlobId, UtteranceId, VideoId } from "@kiridashi/core";
+import { AvatarBlobId, UtteranceId, VideoId } from "@kiridashi/studio-schema";
 import { Effect, Layer, Option, Schema, pipe } from "effect";
 import { HttpRouter, Mime } from "effect/http";
 

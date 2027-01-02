@@ -1,5 +1,5 @@
-import type { StudioCommand } from "@kiridashi/core";
-import { ONE } from "@kiridashi/core";
+import type { StudioCommand } from "@kiridashi/studio-schema";
+import { ONE } from "@kiridashi/studio-schema";
 import { Effect, pipe } from "effect";
 
 import {

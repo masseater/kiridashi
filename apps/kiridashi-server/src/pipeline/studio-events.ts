@@ -1,4 +1,4 @@
-import type { PipelineSseEvent } from "@kiridashi/core";
+import type { PipelineSseEvent } from "@kiridashi/studio-schema";
 import { Context, Effect, Layer, PubSub, Stream, pipe } from "effect";
 
 export type StudioEvent = typeof PipelineSseEvent.Type;

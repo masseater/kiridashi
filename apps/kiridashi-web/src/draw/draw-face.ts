@@ -1,4 +1,4 @@
-import { ONE } from "@kiridashi/core";
+import { ONE } from "@kiridashi/studio-schema";
 import { verbatim } from "@r_masseater/plover";
 import { Avatar } from "@r_masseater/plover/ui";
 import { Option, String as Str, pipe } from "effect";

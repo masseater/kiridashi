@@ -1,4 +1,4 @@
-import { ZERO } from "@kiridashi/core";
+import { ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Context, Effect, Layer, Stream, pipe } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 

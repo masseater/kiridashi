@@ -1,4 +1,4 @@
-import { ONE } from "@kiridashi/core";
+import { ONE } from "@kiridashi/studio-schema";
 import { Array as Arr, Clock, Effect, String as Str, pipe } from "effect";
 import { SecureRandom } from "effect/crypto";
 

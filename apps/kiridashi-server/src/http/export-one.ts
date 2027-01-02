@@ -1,4 +1,4 @@
-import { ExportZipRequest, UtteranceId } from "@kiridashi/core";
+import { ExportZipRequest, UtteranceId } from "@kiridashi/studio-schema";
 import { Effect, Schema } from "effect";
 import { HttpRouter } from "effect/http";
 

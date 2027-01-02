@@ -1,4 +1,4 @@
-import type { StudioCommand } from "@kiridashi/core";
+import type { StudioCommand } from "@kiridashi/studio-schema";
 import { Effect, Option, pipe } from "effect";
 
 import {
@@ -34,13 +34,13 @@ export const renameCharacter = Effect.fn(function* renameCharacter({
 });
 
 const merged = (source: Character, target: Character): Character => {
-  const isCoreCharacter = source.isCoreCharacter || target.isCoreCharacter;
+  const isMainCharacter = source.isMainCharacter || target.isMainCharacter;
   return {
     ...target,
-    isCoreCharacter,
+    isMainCharacter,
     scopeVideoId: pipe(
       Option.fromNullOr(target.scopeVideoId),
-      Option.filter(() => !isCoreCharacter),
+      Option.filter(() => !isMainCharacter),
       Option.getOrNull,
     ),
     avatarBlobId: target.avatarBlobId ?? source.avatarBlobId,

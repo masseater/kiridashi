@@ -1,5 +1,5 @@
 {
-  "name": "@kiridashi/core",
+  "name": "@kiridashi/studio-schema",
   "version": "0.0.1",
   "private": true,
   "description": "Schemas, chunk contracts and pure calculations that every part of kiridashi shares.",

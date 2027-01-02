@@ -1,4 +1,4 @@
-import { STAGE } from "@kiridashi/core";
+import { STAGE } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import {

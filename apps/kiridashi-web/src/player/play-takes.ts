@@ -1,4 +1,4 @@
-import { ZERO } from "@kiridashi/core";
+import { ZERO } from "@kiridashi/studio-schema";
 import { Effect, Option, Stream, pipe } from "effect";
 import { Mount } from "effect/ui";
 

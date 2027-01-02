@@ -356,15 +356,15 @@ importers:
       '@effect/sql-sqlite-node':
         specifier: 'catalog:'
         version: 4.2.3(effect@4.2.3)
-      '@kiridashi/core':
-        specifier: workspace:*
-        version: link:../../libs/kiridashi-core
       '@kiridashi/executor':
         specifier: workspace:*
         version: link:../../libs/kiridashi-executor
       '@kiridashi/resolver':
         specifier: workspace:*
         version: link:../../libs/kiridashi-resolver
+      '@kiridashi/studio-schema':
+        specifier: workspace:*
+        version: link:../../libs/kiridashi-studio-schema
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.21.3(@effect/platform-node-shared@4.2.3(effect@4.2.3))(@effect/sql-sqlite-node@4.2.3(effect@4.2.3))(@r_masseater/quinvaro@0.5.5(@r_masseater/glossary@0.2.3)(effect@4.2.3)(minimatch@11.0.31))(effect@4.2.3)(string-width@9.0.0)
@@ -396,9 +396,9 @@ importers:
 
   apps/kiridashi-web:
     dependencies:
-      '@kiridashi/core':
+      '@kiridashi/studio-schema':
         specifier: workspace:*
-        version: link:../../libs/kiridashi-core
+        version: link:../../libs/kiridashi-studio-schema
       '@r_masseater/dorvelin':
         specifier: 'catalog:'
         version: 0.4.0(effect@4.2.3)
@@ -469,9 +469,9 @@ importers:
       '@effect/platform-node-shared':
         specifier: 'catalog:'
         version: 4.2.3(effect@4.2.3)
-      '@kiridashi/core':
+      '@kiridashi/studio-schema':
         specifier: workspace:*
-        version: link:../../libs/kiridashi-core
+        version: link:../../libs/kiridashi-studio-schema
       '@r_masseater/msch':
         specifier: 'catalog:'
         version: 0.218.0(61256bdbbdc81dfb1651fcf0d4e82312)
@@ -494,30 +494,11 @@ importers:
         specifier: catalog:stack
         version: 1.12.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(typescript@7.1.2))(playwright@1.66.1)(typescript@7.1.2)(vitest@5.1.2)(yaml@2.9.1)
 
-  libs/kiridashi-core:
-    dependencies:
-      effect:
-        specifier: catalog:stack
-        version: 4.2.3
-    devDependencies:
-      '@effect/vitest':
-        specifier: 'catalog:'
-        version: 4.2.3(@opentelemetry/api@1.10.0)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(effect@4.2.3)(vitest@5.1.2)
-      '@r_masseater/msch':
-        specifier: 'catalog:'
-        version: 0.218.0(21f8add5e5d9f17628cf9a763519b141)
-      '@r_masseater/workers-otel':
-        specifier: 'catalog:'
-        version: 0.23.3(b818281329c2bd913d3e9e8dcf9419ac)
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(typescript@7.1.2))(playwright@1.66.1)(typescript@7.1.2)(vitest@5.1.2)(yaml@2.9.1)
-
   libs/kiridashi-executor:
     dependencies:
-      '@kiridashi/core':
+      '@kiridashi/studio-schema':
         specifier: workspace:*
-        version: link:../kiridashi-core
+        version: link:../kiridashi-studio-schema
       effect:
         specifier: catalog:stack
         version: 4.2.3
@@ -549,12 +530,12 @@ importers:
       '@anthropic-ai/sdk':
         specifier: 'catalog:'
         version: 1.25.0(zod@4.6.7)
-      '@kiridashi/core':
-        specifier: workspace:*
-        version: link:../kiridashi-core
       '@kiridashi/executor':
         specifier: workspace:*
         version: link:../kiridashi-executor
+      '@kiridashi/studio-schema':
+        specifier: workspace:*
+        version: link:../kiridashi-studio-schema
       '@modelcontextprotocol/sdk':
         specifier: 'catalog:'
         version: 1.32.3(zod@4.6.7)
@@ -564,6 +545,25 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 4.6.7
+    devDependencies:
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.2.3(@opentelemetry/api@1.10.0)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(effect@4.2.3)(vitest@5.1.2)
+      '@r_masseater/msch':
+        specifier: 'catalog:'
+        version: 0.218.0(21f8add5e5d9f17628cf9a763519b141)
+      '@r_masseater/workers-otel':
+        specifier: 'catalog:'
+        version: 0.23.3(b818281329c2bd913d3e9e8dcf9419ac)
+      vite-plus:
+        specifier: catalog:stack
+        version: 1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(typescript@7.1.2)(yaml@2.9.1))(typescript@7.1.2))(playwright@1.66.1)(typescript@7.1.2)(vitest@5.1.2)(yaml@2.9.1)
+
+  libs/kiridashi-studio-schema:
+    dependencies:
+      effect:
+        specifier: catalog:stack
+        version: 4.2.3
     devDependencies:
       '@effect/vitest':
         specifier: 'catalog:'

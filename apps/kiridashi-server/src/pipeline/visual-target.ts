@@ -1,5 +1,5 @@
-import type { UtteranceId } from "@kiridashi/core";
 import { resolverFailed } from "@kiridashi/resolver";
+import type { UtteranceId } from "@kiridashi/studio-schema";
 import { Effect, Option } from "effect";
 
 import { findVideo, readUtterances } from "#/db/index.ts";

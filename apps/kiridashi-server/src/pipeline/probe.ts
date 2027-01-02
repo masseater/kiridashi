@@ -5,8 +5,8 @@ import {
   ProbeResult,
   SCENE_DURATION_MS,
   SceneId,
-} from "@kiridashi/core";
-import type { SceneChunkRecord } from "@kiridashi/core";
+} from "@kiridashi/studio-schema";
+import type { SceneChunkRecord } from "@kiridashi/studio-schema";
 import { Effect } from "effect";
 
 import { insertScene } from "#/db/index.ts";

@@ -1,4 +1,4 @@
-import { NonNegativeMs, SceneId, UtteranceId } from "@kiridashi/core";
+import { NonNegativeMs, SceneId, UtteranceId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
 import { atomically, insertChunk } from "#/db/index.ts";

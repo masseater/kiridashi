@@ -1,4 +1,4 @@
-import { TWO, ZERO } from "@kiridashi/core";
+import { TWO, ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, pipe } from "effect";
 
 /** @hime5 kiridashi.pipeline.tile */

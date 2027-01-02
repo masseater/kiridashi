@@ -1,5 +1,5 @@
 import { expect, layer } from "@effect/vitest";
-import { ONE } from "@kiridashi/core";
+import { ONE } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, FileSystem, Option, pipe } from "effect";
 
 import { FinishedStudio, FinishedStudioLive, START_TIMEOUT } from "./finished-studio.ts";

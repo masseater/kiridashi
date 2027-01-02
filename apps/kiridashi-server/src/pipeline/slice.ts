@@ -1,4 +1,4 @@
-import { VIDEO_STATUS, STAGE, BACKEND } from "@kiridashi/core";
+import { VIDEO_STATUS, STAGE, BACKEND } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, pipe } from "effect";
 
 import { atomically, listUtterances, reclampVideo } from "#/db/index.ts";

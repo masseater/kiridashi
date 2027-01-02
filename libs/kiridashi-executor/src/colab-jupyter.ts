@@ -1,4 +1,4 @@
-import { ONE, ZERO } from "@kiridashi/core";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
 import {
   Array as Arr,
   Clock,

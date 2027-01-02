@@ -1,5 +1,5 @@
-import type { ColabGpuTier } from "@kiridashi/core";
 import { ColabSettings, RoutingSettings } from "@kiridashi/executor";
+import type { ColabGpuTier } from "@kiridashi/studio-schema";
 import { Effect, Layer, Option, pipe } from "effect";
 import type { SqlClient } from "effect/sql";
 

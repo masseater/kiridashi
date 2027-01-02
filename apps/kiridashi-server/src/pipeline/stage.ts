@@ -1,6 +1,6 @@
-import type { ExecutedBackend, VideoRecord, VideoStageStatus } from "@kiridashi/core";
 import type { StageExecutor } from "@kiridashi/executor";
 import type { ClaudeSession } from "@kiridashi/resolver";
+import type { ExecutedBackend, VideoRecord, VideoStageStatus } from "@kiridashi/studio-schema";
 import type { Effect } from "effect";
 
 import type { Chunk, Stage } from "#/db/index.ts";

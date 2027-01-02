@@ -17,9 +17,9 @@
   "dependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/sql-sqlite-node": "catalog:",
-    "@kiridashi/core": "workspace:*",
     "@kiridashi/executor": "workspace:*",
     "@kiridashi/resolver": "workspace:*",
+    "@kiridashi/studio-schema": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack",
     "srvx": "catalog:"

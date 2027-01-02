@@ -1,5 +1,5 @@
-import { PaddingClamp, ONE } from "@kiridashi/core";
-import type { UtteranceId, VideoId } from "@kiridashi/core";
+import { PaddingClamp, ONE } from "@kiridashi/studio-schema";
+import type { UtteranceId, VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { changeUtterance, listUtterances } from "./utterances.ts";

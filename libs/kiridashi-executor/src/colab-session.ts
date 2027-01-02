@@ -1,4 +1,4 @@
-import { ColabGpuTier, ONE } from "@kiridashi/core";
+import { ColabGpuTier, ONE } from "@kiridashi/studio-schema";
 import {
   Array as Arr,
   Effect,

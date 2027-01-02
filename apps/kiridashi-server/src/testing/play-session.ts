@@ -1,5 +1,5 @@
-import type { AppRouting } from "@kiridashi/core";
-import { ONE, ZERO } from "@kiridashi/core";
+import type { AppRouting } from "@kiridashi/studio-schema";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
 import { Deferred, Effect, FileSystem, Layer, Ref, pipe } from "effect";
 import type { SqlClient } from "effect/sql";
 

@@ -1,4 +1,4 @@
-import { CommandRejection } from "@kiridashi/core";
+import { CommandRejection } from "@kiridashi/studio-schema";
 import type { Schema } from "effect";
 import { Effect, pipe } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";

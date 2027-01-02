@@ -1,4 +1,4 @@
-import { ZERO } from "@kiridashi/core";
+import { ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Option, Order, pipe } from "effect";
 
 /** @hime5 kiridashi.pipeline.timed */

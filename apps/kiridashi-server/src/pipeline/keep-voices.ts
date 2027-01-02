@@ -1,4 +1,4 @@
-import type { EmbedResult } from "@kiridashi/core";
+import type { EmbedResult } from "@kiridashi/studio-schema";
 import { Effect, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 

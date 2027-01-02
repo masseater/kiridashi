@@ -1,5 +1,5 @@
-import { ONE } from "@kiridashi/core";
-import type { AvatarBlobId, AvatarSlot, VideoId } from "@kiridashi/core";
+import { ONE } from "@kiridashi/studio-schema";
+import type { AvatarBlobId, AvatarSlot, VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { listCharacters } from "#/db/index.ts";

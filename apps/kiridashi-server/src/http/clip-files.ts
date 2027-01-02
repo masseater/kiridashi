@@ -1,5 +1,5 @@
-import { EXPORT_FORMAT, SliceVideoResult } from "@kiridashi/core";
-import type { ExportZipRequest } from "@kiridashi/core";
+import { EXPORT_FORMAT, SliceVideoResult } from "@kiridashi/studio-schema";
+import type { ExportZipRequest } from "@kiridashi/studio-schema";
 import { Effect, pipe } from "effect";
 
 import { atomically, changeUtterance, findVideo } from "#/db/index.ts";

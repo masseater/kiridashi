@@ -1,4 +1,4 @@
-import { CharacterId, UtteranceId, VideoId, ZERO } from "@kiridashi/core";
+import { CharacterId, UtteranceId, VideoId, ZERO } from "@kiridashi/studio-schema";
 import { Option, Schema } from "effect";
 
 import { LineFilter, OPEN_FILTER } from "#/lines/index.ts";

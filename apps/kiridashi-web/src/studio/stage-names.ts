@@ -1,4 +1,4 @@
-import type { GpuStageName, StageName } from "@kiridashi/core";
+import type { GpuStageName, StageName } from "@kiridashi/studio-schema";
 import type { verbatim } from "@r_masseater/plover";
 
 import { messages } from "#/messages.ts";

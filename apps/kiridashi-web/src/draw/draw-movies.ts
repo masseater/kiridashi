@@ -1,5 +1,5 @@
-import { BACKEND, ONE } from "@kiridashi/core";
-import type { ExecutedBackend } from "@kiridashi/core";
+import { BACKEND, ONE } from "@kiridashi/studio-schema";
+import type { ExecutedBackend } from "@kiridashi/studio-schema";
 import { verbatim } from "@r_masseater/plover";
 import {
   Button,

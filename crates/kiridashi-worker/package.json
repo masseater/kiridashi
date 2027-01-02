@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@effect/platform-node-shared": "catalog:",
-    "@kiridashi/core": "workspace:*",
+    "@kiridashi/studio-schema": "workspace:*",
     "@r_masseater/msch": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/quinvaro": "catalog:",

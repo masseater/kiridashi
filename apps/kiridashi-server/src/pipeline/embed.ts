@@ -1,5 +1,5 @@
-import { VIDEO_STATUS, STAGE, EmbedManifest, EmbedResult } from "@kiridashi/core";
 import { inputReference } from "@kiridashi/executor";
+import { VIDEO_STATUS, STAGE, EmbedManifest, EmbedResult } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, pipe } from "effect";
 
 import { listUtterances } from "#/db/index.ts";

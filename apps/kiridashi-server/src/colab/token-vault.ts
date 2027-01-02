@@ -1,5 +1,5 @@
-import { ZERO } from "@kiridashi/core";
 import { TokenVault } from "@kiridashi/executor";
+import { ZERO } from "@kiridashi/studio-schema";
 import { Effect, FileSystem, Layer, Path, Redacted, Schema, pipe } from "effect";
 import { Aead, SecureRandom } from "effect/crypto";
 

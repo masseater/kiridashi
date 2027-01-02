@@ -1,4 +1,4 @@
-import { VlmSelection, ONE } from "@kiridashi/core";
+import { VlmSelection, ONE } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Schema, Stream, String as Str, pipe } from "effect";
 
 import { createJob, runJob } from "./colab-job.ts";

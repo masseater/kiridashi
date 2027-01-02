@@ -1,6 +1,6 @@
-import { VIDEO_STATUS } from "@kiridashi/core";
-import type { VideoId } from "@kiridashi/core";
 import { ColabExecutor } from "@kiridashi/executor";
+import { VIDEO_STATUS } from "@kiridashi/studio-schema";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Cause, Effect, Option, pipe } from "effect";
 
 import { findVideo, setVideoStatus, stageCounts } from "#/db/index.ts";

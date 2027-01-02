@@ -1,4 +1,4 @@
-import { WorkerStdoutEvent } from "@kiridashi/core";
+import { WorkerStdoutEvent } from "@kiridashi/studio-schema";
 import { Match, Option, Schema, Stream, String as Str, pipe } from "effect";
 import type { Effect } from "effect";
 

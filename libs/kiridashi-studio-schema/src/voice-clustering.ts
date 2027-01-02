@@ -53,11 +53,11 @@ const OUTLIER_SIMILARITY = 0.68;
 /** @hime5 kiridashi.voice.pure-utterance-ms */
 const PURE_UTTERANCE_MS = 1000;
 
-/** @hime5 kiridashi.voice.core-utterances */
-const CORE_UTTERANCES = 6;
+/** @hime5 kiridashi.voice.main-utterances */
+const MAIN_UTTERANCES = 6;
 
-/** @hime5 kiridashi.voice.multi-scene-core-utterances */
-const MULTI_SCENE_CORE_UTTERANCES = 3;
+/** @hime5 kiridashi.voice.multi-scene-main-utterances */
+const MULTI_SCENE_MAIN_UTTERANCES = 3;
 
 /** @hime5 kiridashi.voice.multi-scene-count */
 const MULTI_SCENE_COUNT = 2;
@@ -158,9 +158,9 @@ const tierOf = (members: Members): typeof ClusterTier.Type => {
     Arr.dedupe,
     Arr.length,
   );
-  const spansScenes = sceneCount >= MULTI_SCENE_COUNT && size >= MULTI_SCENE_CORE_UTTERANCES;
-  return Bool.match(size >= CORE_UTTERANCES || spansScenes, {
-    onTrue: () => "CORE",
+  const spansScenes = sceneCount >= MULTI_SCENE_COUNT && size >= MULTI_SCENE_MAIN_UTTERANCES;
+  return Bool.match(size >= MAIN_UTTERANCES || spansScenes, {
+    onTrue: () => "MAIN",
     onFalse: () => "LOCAL_MOB",
   });
 };
@@ -307,7 +307,7 @@ export const recomputeCharacterCentroid = (samples: readonly CentroidSample[]): 
   return { centroid: weightedMean(accepted), sampleCount: Arr.length(accepted) };
 };
 
-/** @hime5 kiridashi.core.voice-clustering */
+/** @hime5 kiridashi.studio-schema.voice-clustering */
 export const VoiceClustering = {
   dot,
   normalizeVoice,

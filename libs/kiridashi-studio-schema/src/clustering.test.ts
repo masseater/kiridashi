@@ -87,13 +87,13 @@ const spoken = (
   ...overrides,
 });
 
-it("keeps a voice heard in one scene out of the core characters", () => {
+it("keeps a voice heard in one scene out of the main characters", () => {
   const utterances = [
     ...linesOf("lead", MAIN_LINES, {}),
     ...linesOf("mob", MOB_LINES, { embedding: voiceOf(TWO, ZERO) }),
   ];
 
-  expect(tierOf(utterances, "lead-0")).toBe("CORE");
+  expect(tierOf(utterances, "lead-0")).toBe("MAIN");
   expect(tierOf(utterances, "mob-0")).toBe("LOCAL_MOB");
 });
 
@@ -101,7 +101,7 @@ it("promotes a voice that returns in a second scene", () => {
   const [first, ...rest] = linesOf("guest", MOB_LINES, {});
   const utterances = [lineOf("guest-0", { ...first, sceneId: "scene-2" }), ...rest];
 
-  expect(tierOf(utterances, "guest-0")).toBe("CORE");
+  expect(tierOf(utterances, "guest-0")).toBe("MAIN");
 });
 
 it("attaches short lines to the nearest voice and leaves strangers out", () => {
@@ -111,7 +111,7 @@ it("attaches short lines to the nearest voice and leaves strangers out", () => {
     lineOf("far", { endMs: SHORT_MS, embedding: voiceOf(TWO, ZERO) }),
   ];
 
-  expect(tierOf(utterances, "near")).toBe("CORE");
+  expect(tierOf(utterances, "near")).toBe("MAIN");
   expect(tierOf(utterances, "far")).toBe("OUTLIER");
 });
 

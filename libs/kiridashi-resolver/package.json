@@ -14,8 +14,8 @@
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "catalog:",
     "@anthropic-ai/sdk": "catalog:",
-    "@kiridashi/core": "workspace:*",
     "@kiridashi/executor": "workspace:*",
+    "@kiridashi/studio-schema": "workspace:*",
     "@modelcontextprotocol/sdk": "catalog:",
     "effect": "catalog:stack",
     "zod": "catalog:"

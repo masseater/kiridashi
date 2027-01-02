@@ -1,4 +1,4 @@
-import { ExportFilename } from "@kiridashi/core";
+import { ExportFilename } from "@kiridashi/studio-schema";
 import { Effect, Option, String as Str, pipe } from "effect";
 
 import { findCharacter } from "#/db/index.ts";

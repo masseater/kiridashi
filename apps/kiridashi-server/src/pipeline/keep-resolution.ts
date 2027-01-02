@@ -1,4 +1,4 @@
-import type { CharacterId } from "@kiridashi/core";
+import type { CharacterId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, HashMap, Option, pipe } from "effect";
 
 import { changeUtterance, readUtterances, refreshCentroid, saveCharacter } from "#/db/index.ts";

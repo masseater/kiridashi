@@ -1,4 +1,4 @@
-import { ZERO } from "@kiridashi/core";
+import { ZERO } from "@kiridashi/studio-schema";
 import { themeColors } from "@r_masseater/plover/ui";
 import { Effect, Option, Queue, Schema, Stream, pipe } from "effect";
 import { Component, Mount } from "effect/ui";

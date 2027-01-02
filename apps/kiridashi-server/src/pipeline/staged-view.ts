@@ -1,4 +1,4 @@
-import type { VideoId } from "@kiridashi/core";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Effect, Ref } from "effect";
 
 import { listCharacters, listUtterances } from "#/db/index.ts";

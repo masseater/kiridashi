@@ -7,7 +7,7 @@ import {
   UtteranceId,
   VideoId,
   ZERO,
-} from "@kiridashi/core";
+} from "@kiridashi/studio-schema";
 import { Array as Arr, Context, Effect, Layer, Option, Ref, String as Str, pipe } from "effect";
 
 import { ResolverLedger } from "#/resolver-ledger.ts";
@@ -86,7 +86,7 @@ export const LINES = [
     index: ZERO,
     scene: ZERO,
     cluster: "c0",
-    clusterTier: CLUSTER_TIER.core,
+    clusterTier: CLUSTER_TIER.main,
     says: "水をかう。",
   }),
   lineOf({
@@ -100,7 +100,7 @@ export const LINES = [
     index: TWO,
     scene: ONE,
     cluster: "c0",
-    clusterTier: CLUSTER_TIER.core,
+    clusterTier: CLUSTER_TIER.main,
     says: "次の町へ。",
   }),
 ];
@@ -116,7 +116,7 @@ const characterFrom = (draft: CharacterDraft, characterId: typeof CharacterId.Ty
   characterId,
   name: draft.name,
   isProvisionalName: draft.isProvisionalName,
-  isCoreCharacter: draft.isCoreCharacter,
+  isMainCharacter: draft.isMainCharacter,
   scopeVideoId: Option.getOrNull(Option.none()),
   avatarBlobId: Option.getOrNull(Option.none()),
   personaNotes: draft.personaNotes,

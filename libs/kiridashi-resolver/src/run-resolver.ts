@@ -1,6 +1,6 @@
-import type { SceneId, VideoId } from "@kiridashi/core";
-import { ONE, ZERO } from "@kiridashi/core";
 import type { StageExecutor } from "@kiridashi/executor";
+import type { SceneId, VideoId } from "@kiridashi/studio-schema";
+import { ONE, ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { askClaude } from "./ask-claude.ts";

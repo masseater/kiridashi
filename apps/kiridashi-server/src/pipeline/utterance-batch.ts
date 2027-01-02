@@ -1,5 +1,5 @@
-import { UtteranceId } from "@kiridashi/core";
-import type { VideoId } from "@kiridashi/core";
+import { UtteranceId } from "@kiridashi/studio-schema";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 
 import { atomically, insertChunk, readUtterances } from "#/db/index.ts";

@@ -37,11 +37,11 @@ const CLAMPED = { clampedStartMs: 9950, clampedEndMs: 11_051 };
 /** @hime5 kiridashi.calculations.test.default-padding */
 const DEFAULT_PADDING = { padPreMs: 120, padPostMs: 220, durationMs: FILM_MS };
 
-/** @hime5 kiridashi.calculations.test.core-lines */
-const CORE_LINES = 40;
+/** @hime5 kiridashi.calculations.test.main-lines */
+const MAIN_LINES = 40;
 
-/** @hime5 kiridashi.calculations.test.core-picks */
-const CORE_PICKS = 10;
+/** @hime5 kiridashi.calculations.test.main-picks */
+const MAIN_PICKS = 10;
 
 /** @hime5 kiridashi.calculations.test.line-spacing-ms */
 const LINE_SPACING_MS = 10_000;
@@ -81,7 +81,7 @@ const lineOf = (index: number, overrides: Partial<SelectableUtterance>): Selecta
   endMs: index * LINE_SPACING_MS + LINE_MS,
   isOverlapped: false,
   rawClusterId: Option.some("clu_0001"),
-  clusterTier: "CORE",
+  clusterTier: "MAIN",
   centroidSimilarity: ONE,
   ...overrides,
 });
@@ -119,19 +119,19 @@ it("moves a scene boundary to the nearest long silence", () => {
   expect(alignScenesToSilence(scenes, [])).toStrictEqual(scenes);
 });
 
-it("shows the local model ten lines spread over a core character", () => {
-  const picked = selectForLocalVlm(Arr.makeBy(CORE_LINES, (index) => lineOf(index, {})));
+it("shows the local model ten lines spread over a main character", () => {
+  const picked = selectForLocalVlm(Arr.makeBy(MAIN_LINES, (index) => lineOf(index, {})));
 
-  expect(HashSet.size(picked)).toBe(CORE_PICKS);
+  expect(HashSet.size(picked)).toBe(MAIN_PICKS);
 });
 
 it("always shows the local model lines that are hard to tell apart", () => {
   const picked = selectForLocalVlm([
-    ...Arr.makeBy(CORE_LINES, (index) => lineOf(index, {})),
-    lineOf(CORE_LINES, { rawClusterId: Option.none(), clusterTier: "OUTLIER" }),
+    ...Arr.makeBy(MAIN_LINES, (index) => lineOf(index, {})),
+    lineOf(MAIN_LINES, { rawClusterId: Option.none(), clusterTier: "OUTLIER" }),
   ]);
 
-  expect(pipe(picked, HashSet.has(`line-${CORE_LINES}`))).toBe(true);
+  expect(pipe(picked, HashSet.has(`line-${MAIN_LINES}`))).toBe(true);
 });
 
 it("reads every line only on a large remote GPU", () => {

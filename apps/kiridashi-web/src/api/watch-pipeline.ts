@@ -1,4 +1,4 @@
-import { PipelineSseEvent } from "@kiridashi/core";
+import { PipelineSseEvent } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Option, Predicate, Queue, Schema, Stream, pipe } from "effect";
 import { Reactivity } from "effect/reactivity";
 

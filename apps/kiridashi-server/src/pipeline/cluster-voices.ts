@@ -1,5 +1,5 @@
-import { VlmSelection, VoiceClustering } from "@kiridashi/core";
-import type { VideoId } from "@kiridashi/core";
+import { VlmSelection, VoiceClustering } from "@kiridashi/studio-schema";
+import type { VideoId } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, HashSet, Option, Record as Rec, pipe } from "effect";
 
 import {

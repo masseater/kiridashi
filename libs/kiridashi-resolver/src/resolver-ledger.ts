@@ -1,3 +1,4 @@
+import type { StageExecutor } from "@kiridashi/executor";
 import type {
   CharacterId,
   CharacterRecord,
@@ -6,8 +7,7 @@ import type {
   UtteranceRecord,
   VideoId,
   VlmModelTier,
-} from "@kiridashi/core";
-import type { StageExecutor } from "@kiridashi/executor";
+} from "@kiridashi/studio-schema";
 import { Context } from "effect";
 import type { Effect, Option } from "effect";
 
@@ -46,7 +46,7 @@ export type CharacterDraft = Readonly<{
   characterId: Option.Option<typeof CharacterId.Type>;
   name: string;
   isProvisionalName: boolean;
-  isCoreCharacter: boolean;
+  isMainCharacter: boolean;
   personaNotes: string;
   avatarSourceUtteranceId: Option.Option<typeof UtteranceId.Type>;
 }>;

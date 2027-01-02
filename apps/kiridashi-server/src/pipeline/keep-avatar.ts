@@ -1,5 +1,5 @@
-import { AvatarBlobId } from "@kiridashi/core";
-import type { UtteranceId } from "@kiridashi/core";
+import { AvatarBlobId } from "@kiridashi/studio-schema";
+import type { UtteranceId } from "@kiridashi/studio-schema";
 import { Effect, Option, String as Str, pipe } from "effect";
 
 import { readUtterances } from "#/db/index.ts";
