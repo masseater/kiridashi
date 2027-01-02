@@ -65,8 +65,9 @@ const silent = (): Effect.Effect<void> => Effect.void;
 
 const installWorker = Effect.fn(function* installWorker(runtime: JupyterRuntime) {
   const { worker } = yield* ColabSettings;
-  const { archiveUrl, sha256 } = yield* Effect.fromOption(worker, () =>
-    ColabError.because("Linux 版 kiridashi-worker の配布先が未設定"),
+  const found = yield* worker;
+  const { archiveUrl, sha256 } = yield* Effect.fromOption(found, () =>
+    ColabError.because("Linux 版 kiridashi-worker の配布先が分からない"),
   );
   const directory = yield* createJob(runtime);
   const commands = [

@@ -1,4 +1,4 @@
-import type { ColabOAuthClient, ColabSettings } from "@kiridashi/executor";
+import type { ColabOAuthClient } from "@kiridashi/executor";
 import { Array as Arr, Config, Effect, Path, pipe } from "effect";
 
 /** @hime5 kiridashi.server.home-directory */
@@ -25,8 +25,8 @@ export const oauthClient: Config.Config<ColabOAuthClient["Service"]> = Config.op
   }),
 );
 
-/** @hime5 kiridashi.server.remote-worker */
-export const remoteWorker: Config.Config<ColabSettings["Service"]["worker"]> = Config.option(
+/** @hime5 kiridashi.server.given-worker */
+export const givenWorker = Config.option(
   Config.all({
     archiveUrl: Config.NonEmptyString("KIRIDASHI_COLAB_WORKER_URL"),
     sha256: Config.NonEmptyString("KIRIDASHI_COLAB_WORKER_SHA256"),

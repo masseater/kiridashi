@@ -30,7 +30,15 @@ hound = "=3.5.1"
 image = { version = "=0.25.10", default-features = false, features = ["png", "webp"] }
 mimalloc = { version = "=3.7.3", default-features = false }
 mistralrs = { git = "https://github.com/EricLBuehler/mistral.rs", rev = "3de766de0d2742f8362eef532d76f2be354bf9aa" }
-ort = "=2.0.0-rc.15"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = [
+  "api-26",
+  "copy-dylibs",
+  "download-binaries",
+  "ndarray",
+  "std",
+  "tls-native",
+  "tracing",
+] }
 realfft = "=3.5.1"
 rubato = "=5.2.0"
 serde = { version = "=1.0.230", features = ["derive"] }

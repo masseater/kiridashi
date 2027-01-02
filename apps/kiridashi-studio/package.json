@@ -1,10 +1,11 @@
 {
   "name": "kiridashi-studio",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Starts kiridashi on this computer: the studio, its server and the worker.",
   "bin": {
-    "kiridashi": "./bin/kiridashi.ts"
+    "kiridashi": "./bin/kiridashi.ts",
+    "kiridashi-launch": "./bin/launch.ts"
   },
   "type": "module",
   "imports": {
@@ -15,6 +16,7 @@
     "@effect/platform-node": "catalog:",
     "@kiridashi/server": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {

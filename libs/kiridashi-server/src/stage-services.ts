@@ -5,14 +5,21 @@ import {
   StageRouter,
   WorkerBinary,
 } from "@kiridashi/executor";
-import { Effect, Layer, pipe } from "effect";
+import { Effect, Layer, Option, pipe } from "effect";
 import { Aead, Digest, SecureRandom } from "effect/crypto";
+import type { HttpClient } from "effect/http";
 import { Socket } from "effect/socket";
 
-import { RoutingSettingsLive, TokenVaultLive, colabSettings } from "#/colab/index.ts";
+import {
+  RoutingSettingsLive,
+  TokenVaultLive,
+  colabSettings,
+  releasedWorker,
+} from "#/colab/index.ts";
 import { StagingAreaLive } from "#/storage/index.ts";
 
-import { oauthClient, remoteWorker } from "./studio-config.ts";
+import { givenWorker, oauthClient } from "./studio-config.ts";
+import { StudioPlaces } from "./studio-places.ts";
 
 /**
  * @hime5 kiridashi.server.crypto
@@ -25,10 +32,22 @@ export const CryptoLive = pipe(
 
 /** @hime5 kiridashi.server.colab-settings */
 const ColabSettingsLive = Layer.unwrap(
-  pipe(
-    remoteWorker,
-    Effect.map((worker) => colabSettings(worker)),
-  ),
+  Effect.gen(function* ColabSettingsLive_() {
+    const { releaseTag } = yield* StudioPlaces;
+    const given = yield* givenWorker;
+    const context = yield* Effect.context<HttpClient.HttpClient>();
+    const released = pipe(
+      releasedWorker(releaseTag),
+      Effect.tapError((refusal) =>
+        Effect.logWarning("配布した Linux 版のワーカーを調べられない", refusal),
+      ),
+      Effect.orElseSucceed(() => Option.none()),
+      Effect.provide(context),
+    );
+    return colabSettings(
+      pipe(given, Option.match({ onNone: () => released, onSome: Effect.succeedSome })),
+    );
+  }),
 );
 
 /** @hime5 kiridashi.server.executors */
