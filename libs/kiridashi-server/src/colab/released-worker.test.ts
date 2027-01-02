@@ -13,7 +13,7 @@ const network = setupServer(
     Response.json({
       assets: [
         {
-          name: "kiridashi-windows-x86_64.zip",
+          name: "kiridashi-windows-x86_64.7z",
           browser_download_url: "https://example.com/windows.zip",
           digest: "sha256:aa",
         },

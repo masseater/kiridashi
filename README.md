@@ -13,7 +13,7 @@ kiridashi turns a long video into a transcript that names the speaker of every l
 
 You need Windows 11, an NVIDIA GPU of the RTX 30 series or newer with 10 GB of memory, a current NVIDIA driver, and a Claude subscription or an API key. Nothing else has to be installed.
 
-1. Download `kiridashi-windows-x86_64.zip` from the [latest release](https://github.com/masseater/kiridashi/releases/latest) and extract it.
+1. Download `kiridashi-windows-x86_64.7z` from the [latest release](https://github.com/masseater/kiridashi/releases/latest) and extract it.
 2. Sign in to [Claude Code](https://code.claude.com/docs) on this computer, or set `ANTHROPIC_API_KEY`.
 3. Run `kiridashi.cmd`. Windows warns about an unknown publisher, because the file is not signed: choose "More info", then "Run anyway".
 

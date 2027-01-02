@@ -16,7 +16,7 @@ set "LIB=%CUDA_HOME%\lib\x64;%LIB%"
 set "ORT_LIB_PATH=%TOOLKIT%\onnxruntime\lib"
 set "ORT_PREFER_DYNAMIC_LINK=1"
 set "RUSTFLAGS=-L native=%CUDA_HOME%\lib\x64 -C link-arg=/DELAYLOAD:nvcuda.dll -C link-arg=delayimp.lib"
-set "CMAKE_GENERATOR=Ninja"
+set "CMAKE_GENERATOR=Ninja Multi-Config"
 if not defined LIBCLANG_PATH set "LIBCLANG_PATH=%ProgramFiles%\LLVM\bin"
 
 cargo build --release --locked -p kiridashi-worker --features cuda || exit /b 1
