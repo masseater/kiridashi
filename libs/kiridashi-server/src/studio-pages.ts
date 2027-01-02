@@ -6,7 +6,7 @@ import type { HttpServerRequest } from "effect/http";
 import { MovieFolders, StudioOrigin, StudioRoutes, listen, studioAddress } from "#/http/index.ts";
 
 import { movieFolders } from "./studio-config.ts";
-import { StudioPlaces } from "./studio-server.ts";
+import { StudioPlaces } from "./studio-places.ts";
 
 /** @hime5 kiridashi.server.web-pages */
 const WebPages = Layer.unwrap(

@@ -47,8 +47,23 @@ jobs:
         with:
           suffix: ""
 
+  release:
+    name: release
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    concurrency:
+      group: dispatch-release-${{ github.ref }}
+    steps:
+      - run: gh workflow run release.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
   finished:
-    needs: [verify]
+    needs: [verify, release]
     if: always()
     permissions:
       actions: read

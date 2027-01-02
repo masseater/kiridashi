@@ -1,7 +1,6 @@
 use std::process::Command;
 
 const LARGE_VRAM_GB: f64 = 20.0;
-const LARGEST_VRAM_GB: f64 = 35.0;
 const MIB_PER_GIB: f64 = 1024.0;
 
 pub const USES_CUDA: bool = cfg!(feature = "cuda");
@@ -23,8 +22,4 @@ pub fn batch_size(small: usize, large: usize) -> usize {
     } else {
         small
     }
-}
-
-pub fn has_largest_gpu() -> bool {
-    vram_gb().is_some_and(|gb| gb >= LARGEST_VRAM_GB)
 }

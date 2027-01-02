@@ -8,7 +8,7 @@ export type RemoteWorker = Readonly<{ archiveUrl: string; sha256: string }>;
 export class ColabSettings extends Context.Service<
   ColabSettings,
   {
-    readonly worker: Option.Option<RemoteWorker>;
+    readonly worker: Effect.Effect<Option.Option<RemoteWorker>>;
     readonly preferredGpu: Effect.Effect<typeof ColabGpuTier.Type>;
   }
 >()("@kiridashi/executor/colab-settings/ColabSettings") {}

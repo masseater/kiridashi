@@ -1,5 +1,6 @@
 use std::{
-    io::Read,
+    fs,
+    io::{Read, Write},
     path::Path,
     process::{Command, Stdio},
 };
@@ -12,6 +13,8 @@ const NVENC_PROXY: [&str; 6] = ["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "3
 const X264_PROXY: [&str; 6] = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "30"];
 const NVENC_CLIP: [&str; 4] = ["-c:v", "h264_nvenc", "-cq", "20"];
 const X264_CLIP: [&str; 6] = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20"];
+
+const READ_FPS: &str = "2";
 
 pub struct Encoders {
     pub proxy: &'static [&'static str],
@@ -49,7 +52,7 @@ struct ProbedFormat {
 fn ffmpeg() -> Command {
     let mut command = Command::new("ffmpeg");
     command
-        .args(["-hide_banner", "-nostdin", "-loglevel", "error", "-y"])
+        .args(["-hide_banner", "-loglevel", "error", "-y"])
         .stdin(Stdio::null());
     command
 }
@@ -231,6 +234,27 @@ pub fn read_frames(
                 .ok_or_else(|| anyhow!("ffmpeg gave a frame of another size"))
         })
         .collect()
+}
+
+pub fn write_frames(frames: &[&RgbImage], size: (u32, u32)) -> Result<Vec<u8>> {
+    let directory = tempfile::tempdir()?;
+    let path = directory.path().join("frames.mkv");
+    let mut child = ffmpeg()
+        .args(["-f", "rawvideo", "-pix_fmt", "rgb24"])
+        .args(["-s", &format!("{}x{}", size.0, size.1)])
+        .args(["-r", READ_FPS, "-i", "-"])
+        .args(["-c:v", "ffv1", "-pix_fmt", "bgr0"])
+        .arg(&path)
+        .stdin(Stdio::piped())
+        .spawn()
+        .context("cannot start ffmpeg")?;
+    if let Some(mut input) = child.stdin.take() {
+        for frame in frames {
+            input.write_all(frame)?;
+        }
+    }
+    ensure!(child.wait()?.success(), "cannot write the frames");
+    Ok(fs::read(&path)?)
 }
 
 #[cfg(test)]

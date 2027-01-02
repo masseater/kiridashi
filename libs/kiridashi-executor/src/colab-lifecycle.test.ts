@@ -93,7 +93,10 @@ const CLIENT = Option.some({
 });
 
 /** @hime5 kiridashi.colab.test.worker */
-const WORKER = Option.some({ archiveUrl: "https://example.com/worker.tar.gz", sha256: "00" });
+const WORKER = Effect.succeedSome({
+  archiveUrl: "https://example.com/worker.tar.gz",
+  sha256: "00",
+});
 
 /** @hime5 kiridashi.colab.test.vault */
 const VAULT = { load: Effect.succeedSome(TOKENS), save: (): Effect.Effect<void> => Effect.void };

@@ -18,5 +18,5 @@ export const readVisualTarget = Effect.fn(function* readVisualTarget(
   const { durationMs } = yield* findVideo(videoId);
   const proxyIndex = proxyIndexOf(found, durationMs);
   const { proxy, sceneOffsetStartMs } = yield* proxyOf(videoId, proxyIndex);
-  return { proxy, sceneOffsetStartMs, modelTier: "qwen3-vl-4b-uqff4" as const, startMs, endMs };
+  return { proxy, sceneOffsetStartMs, modelTier: "qwen3-vl-4b-q4" as const, startMs, endMs };
 });

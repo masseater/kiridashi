@@ -1,14 +1,8 @@
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
-use anyhow::{Context, Result, anyhow, ensure};
-use image::{DynamicImage, ImageReader};
-use mistralrs::{
-    Constraint, IsqBits, Model, ModelDType, MultimodalModelBuilder, RequestBuilder,
-    TextMessageRole, UqffMultimodalModelBuilder, VideoInput,
-};
+use anyhow::{Context, Result, ensure};
 use serde::Deserialize;
 use serde_json::{Value, json};
-use tokio::runtime::Runtime;
 
 use kiridashi_worker::protocol::{
     AvatarSlot, ObservedUtterance, UtteranceSpan, VlmAskManifest, VlmAskResult, VlmManifest,
@@ -16,14 +10,12 @@ use kiridashi_worker::protocol::{
 };
 
 use crate::{
-    catalog::{self, ModelSet},
-    device::{USES_CUDA, has_largest_gpu},
+    catalog::{self, VisionModel},
+    llama::{Llama, Question, picture_part, video_part},
     media::{self, VideoFacts},
-    models,
     progress::progress,
 };
 
-const PROXY_FPS: f64 = 4.0;
 const MIN_WINDOW_MS: u64 = 1_000;
 const MAX_FRAMES: usize = 16;
 const OBSERVATION_TOKENS: usize = 512;
@@ -38,11 +30,6 @@ hasLipMotion: 誰かの口が話すように動いていれば true。
 activeSpeakerVisual: 口を動かしている人物の位置と、髪、服、眼鏡などの特徴。分からなければ null。
 sceneCutChangedMidUtterance: 区間の途中でカットが変わっていれば true。";
 
-struct VisionModel {
-    runtime: Runtime,
-    model: Model,
-}
-
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct Seen {
@@ -54,71 +41,11 @@ struct Seen {
     matched_avatar_slot: Option<u64>,
 }
 
-const fn set_of(tier: VlmModelTier) -> ModelSet {
+const fn model_of(tier: VlmModelTier) -> &'static VisionModel {
     match tier {
-        VlmModelTier::Qwen3Vl4bUqff4 => catalog::QWEN_4B,
-        VlmModelTier::Qwen3Vl8bBf16 => catalog::QWEN_8B,
-        VlmModelTier::Qwen3Vl30bA3bUqff4 => catalog::QWEN_30B,
-    }
-}
-
-fn builder_for(tier: VlmModelTier) -> Result<MultimodalModelBuilder> {
-    let set = set_of(tier);
-    let directory = models::resolve_set(&set)?.display().to_string();
-    let builder = if set.quantized.is_empty() {
-        let builder = MultimodalModelBuilder::new(directory).with_dtype(ModelDType::BF16);
-        if has_largest_gpu() {
-            builder
-        } else {
-            builder.with_auto_isq(IsqBits::Eight)
-        }
-    } else {
-        let files = set.quantized.iter().map(PathBuf::from).collect();
-        UqffMultimodalModelBuilder::new(directory, files).into_inner()
-    };
-    Ok(if USES_CUDA {
-        builder
-    } else {
-        builder.with_force_cpu()
-    })
-}
-
-impl VisionModel {
-    fn load(tier: VlmModelTier) -> Result<Self> {
-        let builder = builder_for(tier)?;
-        let runtime = Runtime::new()?;
-        let model = runtime.block_on(builder.build())?;
-        Ok(Self { runtime, model })
-    }
-
-    fn answer(
-        &self,
-        prompt: &str,
-        images: Vec<DynamicImage>,
-        video: VideoInput,
-        constraint: Constraint,
-        max_tokens: usize,
-    ) -> Result<String> {
-        let request = RequestBuilder::new()
-            .add_multimodal_message(
-                TextMessageRole::User,
-                prompt,
-                images,
-                Vec::new(),
-                vec![video],
-            )
-            .set_constraint(constraint)
-            .set_deterministic_sampler()
-            .set_sampler_max_len(max_tokens);
-        let response = self
-            .runtime
-            .block_on(self.model.send_chat_request(request))?;
-        response
-            .choices
-            .into_iter()
-            .next()
-            .and_then(|choice| choice.message.content)
-            .ok_or_else(|| anyhow!("the vision model gave no answer"))
+        VlmModelTier::Qwen3Vl4bQ4 => &catalog::QWEN_4B,
+        VlmModelTier::Qwen3Vl8bQ8 => &catalog::QWEN_8B,
+        VlmModelTier::Qwen3Vl30bA3bQ4 => &catalog::QWEN_30B,
     }
 }
 
@@ -216,29 +143,28 @@ fn read_video(
     facts: &VideoFacts,
     offset_ms: u64,
     span: &UtteranceSpan,
-) -> Result<VideoInput> {
+) -> Result<Value> {
     let (start_ms, length_ms) = window_in_proxy(span, offset_ms, facts.duration_ms);
     let size = (u32::try_from(facts.width)?, u32::try_from(facts.height)?);
     let frames = media::read_frames(proxy, start_ms, length_ms, "null", size)?;
     ensure!(!frames.is_empty(), "the proxy has no frames for the line");
-    let indices = spread(frames.len());
-    let frames = indices
-        .iter()
-        .map(|&index| DynamicImage::ImageRgb8(frames[index].clone()))
+    let kept: Vec<_> = spread(frames.len())
+        .into_iter()
+        .map(|index| &frames[index])
         .collect();
-    Ok(VideoInput::from_frames(frames, PROXY_FPS, Some(indices)))
+    Ok(video_part(&media::write_frames(&kept, size)?))
 }
 
 pub fn run(manifest: &VlmManifest) -> Result<VlmResult> {
     let count = manifest.items.len();
     progress(0, count, "load")?;
-    let model = VisionModel::load(manifest.model_tier)?;
+    let model = Llama::start(model_of(manifest.model_tier))?;
     let proxy = Path::new(&manifest.proxy_mp4_path);
     let facts = media::inspect(proxy)?;
     let tile = manifest
         .reference_avatars_tile_webp_path
         .as_ref()
-        .map(|path| anyhow::Ok(ImageReader::open(path)?.with_guessed_format()?.decode()?))
+        .map(|path| picture_part(Path::new(path)))
         .transpose()?;
     let slots: &[AvatarSlot] = if tile.is_some() {
         &manifest.reference_avatar_legend
@@ -250,13 +176,12 @@ pub fn run(manifest: &VlmManifest) -> Result<VlmResult> {
     let mut observations = Vec::with_capacity(count);
     for (index, span) in manifest.items.iter().enumerate() {
         let video = read_video(proxy, &facts, manifest.scene_offset_start_ms, span)?;
-        let answer = model.answer(
-            &prompt,
-            tile.iter().cloned().collect(),
-            video,
-            Constraint::JsonSchema(schema.clone()),
-            OBSERVATION_TOKENS,
-        )?;
+        let answer = model.answer(&Question {
+            media: tile.iter().cloned().chain([video]).collect(),
+            prompt: &prompt,
+            schema: Some(&schema),
+            max_tokens: OBSERVATION_TOKENS,
+        })?;
         observations.push(ObservedUtterance {
             utterance_id: span.utterance_id.clone(),
             observation: observation_in(&answer, slots)?,
@@ -268,7 +193,7 @@ pub fn run(manifest: &VlmManifest) -> Result<VlmResult> {
 
 pub fn ask(manifest: &VlmAskManifest) -> Result<VlmAskResult> {
     progress(0, 1, "load")?;
-    let model = VisionModel::load(manifest.model_tier)?;
+    let model = Llama::start(model_of(manifest.model_tier))?;
     let proxy = Path::new(&manifest.proxy_mp4_path);
     let facts = media::inspect(proxy)?;
     let video = read_video(
@@ -281,7 +206,12 @@ pub fn ask(manifest: &VlmAskManifest) -> Result<VlmAskResult> {
         "{}\n映像に見えることだけを根拠に、日本語 {ANSWER_CHARACTERS} 文字以内で答えてください。",
         manifest.question
     );
-    let answer = model.answer(&prompt, Vec::new(), video, Constraint::None, ANSWER_TOKENS)?;
+    let answer = model.answer(&Question {
+        media: vec![video],
+        prompt: &prompt,
+        schema: None,
+        max_tokens: ANSWER_TOKENS,
+    })?;
     Ok(VlmAskResult {
         answer: answer.trim().chars().take(ANSWER_CHARACTERS).collect(),
     })

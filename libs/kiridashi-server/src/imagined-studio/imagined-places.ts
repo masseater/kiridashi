@@ -2,7 +2,7 @@ import { Effect, Layer, Path } from "effect";
 
 import { MovieFolders } from "#/http/index.ts";
 import { BlobStore } from "#/storage/index.ts";
-import { StudioPlaces } from "#/studio-server.ts";
+import { StudioPlaces } from "#/studio-places.ts";
 
 import { StudioSet } from "./studio-set.ts";
 
@@ -22,7 +22,7 @@ const Places = Layer.effect(
   Effect.gen(function* Places_() {
     const { root } = yield* BlobStore;
     const { webRoot } = yield* StudioSet;
-    return { dataDirectory: root, workerPath: "", webRoot, port: 0 };
+    return { dataDirectory: root, workerPath: "", webRoot, port: 0, releaseTag: "" };
   }),
 );
 

@@ -9,7 +9,7 @@ use std::{
 use anyhow::{Context, Result, anyhow, ensure};
 use sha2::{Digest, Sha256};
 
-use crate::catalog::{ModelFile, ModelSet};
+use crate::catalog::ModelFile;
 
 const MODEL_DIRECTORY: &str = "KIRIDASHI_MODEL_DIR";
 const HOST: &str = "https://huggingface.co";
@@ -90,21 +90,6 @@ fn resolve_in(directory: &Path, model: &ModelFile) -> Result<PathBuf> {
 
 pub fn resolve(model: &ModelFile) -> Result<PathBuf> {
     resolve_in(&directory()?, model)
-}
-
-pub fn resolve_set(set: &ModelSet) -> Result<PathBuf> {
-    let directory = directory()?.join(set.directory);
-    for &(sha256, path) in set.files {
-        let file = ModelFile {
-            repository: set.repository,
-            revision: set.revision,
-            path,
-            saved_as: path,
-            sha256,
-        };
-        resolve_in(&directory, &file)?;
-    }
-    Ok(directory)
 }
 
 #[cfg(test)]
