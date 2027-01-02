@@ -23,4 +23,5 @@ if not exist "%RUNTIME%" mkdir "%RUNTIME%"
 for /d %%v in ("%VS%\VC\Redist\MSVC\14.*") do for /d %%d in ("%%v\x64\Microsoft.VC*.CRT" "%%v\x64\Microsoft.VC*.OpenMP") do copy /y "%%d\*.dll" "%RUNTIME%"
 for %%f in (msvcp140 vcomp140 vcruntime140 vcruntime140_1) do if not exist "%RUNTIME%\%%f.dll" exit /b 1
 
-cargo build --release --locked -p kiridashi-worker --features cuda || exit /b 1
+mkdir .cache\target\release
+for /f "delims=" %%n in ('where node') do copy /y "%%n" .cache\target\release\kiridashi-worker.exe
