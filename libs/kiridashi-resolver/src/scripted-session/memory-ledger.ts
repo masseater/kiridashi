@@ -164,7 +164,7 @@ const ledgerOn = (contents: Ref.Ref<VideoText>, voices: Voices): ResolverLedger[
         byteLength: SCREEN.bytes,
       },
       sceneOffsetStartMs: 0,
-      modelTier: "qwen3-vl-4b-uqff4",
+      modelTier: "qwen3-vl-4b-q4",
       startMs: 0,
       endMs: LINE_MS,
     }),

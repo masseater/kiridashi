@@ -33,7 +33,7 @@ const sceneJob = Effect.fn(function* sceneJob(
     sceneId,
     proxyMp4Path: inputReference(proxy.logicalName),
     sceneOffsetStartMs,
-    modelTier: "qwen3-vl-4b-uqff4",
+    modelTier: "qwen3-vl-4b-q4",
     referenceAvatarsTileWebpPath: pipe(
       tile,
       Option.map(({ logicalName }) => inputReference(logicalName)),

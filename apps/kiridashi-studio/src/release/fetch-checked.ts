@@ -4,6 +4,7 @@ import { Effect, Path, Schema, String as Str } from "effect";
 /** @hime5 kiridashi-studio.release.download */
 export interface Download {
   readonly into: string;
+  readonly strip: "0" | "1";
   readonly url: string;
   readonly sha256: string;
 }

@@ -10,8 +10,8 @@ export const releasePlaces = Effect.fn(function* releasePlaces(platform: string)
     app,
     repository,
     cache,
-    toolkitName: `toolkit-cuda-12.9.1-${platform}`,
-    toolkit: path.join(cache, `toolkit-cuda-12.9.1-${platform}`),
+    toolkitName: `toolkit-cuda-12.9.1-llama-b13863-${platform}`,
+    toolkit: path.join(cache, `toolkit-cuda-12.9.1-llama-b13863-${platform}`),
     runtime: path.join(cache, "runtime"),
     built: path.join(repository, ".cache", "target", "release"),
   };

@@ -16,14 +16,6 @@ const LINUX_STEPS = [
   "cargo build --release --locked -p kiridashi-worker --features cuda",
 ];
 
-/** @hime5 kiridashi-studio.release.linux-swap */
-const SWAP_STEPS = [
-  "fallocate -l 24G /kiridashi.swap",
-  "chmod 600 /kiridashi.swap",
-  "mkswap /kiridashi.swap",
-  "swapon /kiridashi.swap",
-];
-
 const linuxSettings = (toolkit: string): Readonly<Record<string, string>> => {
   const cuda = `${toolkit}/cuda`;
   const libraries = `${cuda}/lib`;
@@ -33,8 +25,8 @@ const linuxSettings = (toolkit: string): Readonly<Record<string, string>> => {
     CUDA_HOME: cuda,
     CUDA_PATH: cuda,
     CUDACXX: `${cuda}/bin/nvcc`,
-    CUDA_COMPUTE_CAP: "80",
-    CMAKE_CUDA_ARCHITECTURES: "80",
+    CUDA_COMPUTE_CAP: "75",
+    CMAKE_CUDA_ARCHITECTURES: "75-real;80",
     GGML_NATIVE: "OFF",
     LIBRARY_PATH: `${libraries}:${stubs}`,
     LD_LIBRARY_PATH: libraries,
@@ -54,7 +46,6 @@ const buildOnLinux = Effect.fn(function* buildOnLinux(toolkit: string) {
   ]);
   const volumes = Arr.flatMap([repository, home], (place) => ["-v", `${place}:${place}`]);
   const inside = ["-w", repository, LINUX_IMAGE, "bash", "-c", Arr.join(LINUX_STEPS, " && ")];
-  yield* run("sudo", ["sh", "-c", Arr.join(SWAP_STEPS, " && ")]);
   yield* run("docker", ["run", "--rm", ...volumes, ...given, ...inside], { show: true });
 });
 

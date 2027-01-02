@@ -6,12 +6,9 @@ pub struct ModelFile {
     pub sha256: &'static str,
 }
 
-pub struct ModelSet {
-    pub repository: &'static str,
-    pub revision: &'static str,
-    pub directory: &'static str,
-    pub quantized: &'static [&'static str],
-    pub files: &'static [(&'static str, &'static str)],
+pub struct VisionModel {
+    pub weights: ModelFile,
+    pub projector: ModelFile,
 }
 
 pub const SEPARATION: ModelFile = ModelFile {
@@ -70,137 +67,53 @@ pub const KOTOBA_WHISPER: ModelFile = ModelFile {
     sha256: "eff70a8a236e731abba774ba71e1f6d0fce53302137208c32207e694e0bf4546",
 };
 
-pub const QWEN_4B: ModelSet = ModelSet {
-    repository: "mistralrs-community/Qwen3-VL-4B-Instruct-UQFF",
-    revision: "5c32c405f18f3fd37b9718cee7749e2ed8e7016d",
-    directory: "qwen3-vl-4b-uqff",
-    quantized: &["q4k-0.uqff"],
-    files: &[
-        (
-            "edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d",
-            "config.json",
-        ),
-        (
-            "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
-            "generation_config.json",
-        ),
-        (
-            "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
-            "preprocessor_config.json",
-        ),
-        (
-            "d2a930c579c34bdfe117203763ef5544448bf3b149b5af7726079662c1e3cbd1",
-            "tokenizer.json",
-        ),
-        (
-            "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
-            "tokenizer_config.json",
-        ),
-        (
-            "26167648f44edf9570c1a0052d4892b52b804442324efd15d725242aa74db012",
-            "residual.safetensors",
-        ),
-        (
-            "50f2c497d8e6e2acb133a5d4027b98218b3b47b96dd466713cb16c85e5e8748d",
-            "q4k-0.uqff",
-        ),
-    ],
+pub const QWEN_4B: VisionModel = VisionModel {
+    weights: ModelFile {
+        repository: "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+        revision: "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+        path: "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+        saved_as: "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+        sha256: "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
+    },
+    projector: ModelFile {
+        repository: "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+        revision: "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+        path: "mmproj-Qwen3VL-4B-Instruct-F16.gguf",
+        saved_as: "mmproj-Qwen3VL-4B-Instruct-F16.gguf",
+        sha256: "256f3a43bd4205ffef48d6b92715e1e70b5b0e9aef06522584967513a9985331",
+    },
 };
 
-pub const QWEN_8B: ModelSet = ModelSet {
-    repository: "Qwen/Qwen3-VL-8B-Instruct",
-    revision: "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
-    directory: "qwen3-vl-8b",
-    quantized: &[],
-    files: &[
-        (
-            "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce",
-            "chat_template.json",
-        ),
-        (
-            "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
-            "config.json",
-        ),
-        (
-            "8469742d1fce0de951c8909b26a2c0c0d8490837ce476efb114da9e0cefc4d44",
-            "generation_config.json",
-        ),
-        (
-            "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
-            "model.safetensors.index.json",
-        ),
-        (
-            "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
-            "preprocessor_config.json",
-        ),
-        (
-            "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
-            "tokenizer.json",
-        ),
-        (
-            "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
-            "tokenizer_config.json",
-        ),
-        (
-            "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
-            "video_preprocessor_config.json",
-        ),
-        (
-            "d5d0aef0eb170fc7453a296c43c0849a56f510555d3588e4fd662bb35490aefa",
-            "model-00001-of-00004.safetensors",
-        ),
-        (
-            "8be88fb5501e4d5719a6d4cc212e6a13480330e74f3e8c77daa1a68f199106b5",
-            "model-00002-of-00004.safetensors",
-        ),
-        (
-            "83de00eafe6e0d57ccd009dbcf71c9974d74df2f016c27afb7e95aafd16b2192",
-            "model-00003-of-00004.safetensors",
-        ),
-        (
-            "0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5",
-            "model-00004-of-00004.safetensors",
-        ),
-    ],
+pub const QWEN_8B: VisionModel = VisionModel {
+    weights: ModelFile {
+        repository: "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+        revision: "f982a07559d4a2f6c8744d840bf6fccab30eea96",
+        path: "Qwen3VL-8B-Instruct-Q8_0.gguf",
+        saved_as: "Qwen3VL-8B-Instruct-Q8_0.gguf",
+        sha256: "0d264b3941185d00a74f75c4245521dae088ff1efc90ab8d1754e83f5844adb0",
+    },
+    projector: ModelFile {
+        repository: "Qwen/Qwen3-VL-8B-Instruct-GGUF",
+        revision: "f982a07559d4a2f6c8744d840bf6fccab30eea96",
+        path: "mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+        saved_as: "mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+        sha256: "ca524100ebf825c9a870db1c580d03879e0da0ab2541697e2458e64891cf9d38",
+    },
 };
 
-pub const QWEN_30B: ModelSet = ModelSet {
-    repository: "mistralrs-community/Qwen3-VL-30B-A3B-Instruct-UQFF",
-    revision: "74950c90b7a963a600fce157743f0fcba9de86a1",
-    directory: "qwen3-vl-30b-a3b-uqff",
-    quantized: &["q4k-0.uqff", "q4k-1.uqff"],
-    files: &[
-        (
-            "6129b3f54d517a18553cf7525ff4886be6831c5806fc094d632b8ef38d859912",
-            "config.json",
-        ),
-        (
-            "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
-            "generation_config.json",
-        ),
-        (
-            "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
-            "preprocessor_config.json",
-        ),
-        (
-            "d2a930c579c34bdfe117203763ef5544448bf3b149b5af7726079662c1e3cbd1",
-            "tokenizer.json",
-        ),
-        (
-            "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
-            "tokenizer_config.json",
-        ),
-        (
-            "6462729a7953f8ba7f7ec35492740723c68288ea0a5bdfd99256ba4c1fcabdde",
-            "residual.safetensors",
-        ),
-        (
-            "3b80d6a8c3fb88c330753303cafaf04df63fc2bf94efc80654ecba49e84bca53",
-            "q4k-0.uqff",
-        ),
-        (
-            "7ea1c77bf8963e64ac5297a05c0ec867d9546dd3edf2b444299f65a1d0f26c02",
-            "q4k-1.uqff",
-        ),
-    ],
+pub const QWEN_30B: VisionModel = VisionModel {
+    weights: ModelFile {
+        repository: "Qwen/Qwen3-VL-30B-A3B-Instruct-GGUF",
+        revision: "f54435e6cc31258f04b0969105c3f6badb197931",
+        path: "Qwen3VL-30B-A3B-Instruct-Q4_K_M.gguf",
+        saved_as: "Qwen3VL-30B-A3B-Instruct-Q4_K_M.gguf",
+        sha256: "87bb374d849f80ebdfabb304189fac9e0bd35a0f74506e6a59c51b206cbe863b",
+    },
+    projector: ModelFile {
+        repository: "Qwen/Qwen3-VL-30B-A3B-Instruct-GGUF",
+        revision: "f54435e6cc31258f04b0969105c3f6badb197931",
+        path: "mmproj-Qwen3VL-30B-A3B-Instruct-F16.gguf",
+        saved_as: "mmproj-Qwen3VL-30B-A3B-Instruct-F16.gguf",
+        sha256: "cae72cf123cc9e08d553cd5a5055d6d3cf0f82652aa41c3e4aa424cda9a26f7f",
+    },
 };

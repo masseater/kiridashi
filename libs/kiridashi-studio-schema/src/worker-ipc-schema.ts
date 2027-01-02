@@ -160,9 +160,9 @@ export const EmbedResult = Schema.Struct({
 
 /** @hime5 kiridashi.ipc.vlm-model */
 export const VLM_MODEL = {
-  small: "qwen3-vl-4b-uqff4",
-  medium: "qwen3-vl-8b-bf16",
-  large: "qwen3-vl-30b-a3b-uqff4",
+  small: "qwen3-vl-4b-q4",
+  medium: "qwen3-vl-8b-q8",
+  large: "qwen3-vl-30b-a3b-q4",
 } as const;
 
 export const VlmModelTier = Schema.Literals([

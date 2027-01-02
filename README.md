@@ -24,11 +24,11 @@ The studio opens at `http://127.0.0.1:4319`. The first start downloads the Claud
 1. Create an OAuth client of the type "Desktop app" in Google Cloud, and set `KIRIDASHI_COLAB_CLIENT_ID` and `KIRIDASHI_COLAB_CLIENT_SECRET`.
 2. Start kiridashi, sign in to Colab from the studio, and choose Colab for a stage.
 
-Colab downloads the Linux worker of the same release, which needs an L4 or A100 GPU. To use a worker that you built, set `KIRIDASHI_COLAB_WORKER_URL` to the address of its `.tar.gz` and `KIRIDASHI_COLAB_WORKER_SHA256` to its SHA-256. Files over 100 MiB are refused, so the source video stays on this computer.
+Colab downloads the Linux worker of the same release. To use a worker that you built, set `KIRIDASHI_COLAB_WORKER_URL` to the address of its `.tar.gz` and `KIRIDASHI_COLAB_WORKER_SHA256` to its SHA-256. Files over 100 MiB are refused, so the source video stays on this computer.
 
 ## Build
 
-Building needs CUDA 12 and CMake, and running the result needs [FFmpeg](https://ffmpeg.org) with NVENC on the `PATH`.
+Building needs CUDA 12 and CMake, and running the result needs [FFmpeg](https://ffmpeg.org) with NVENC and `llama-server` of a [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) on the `PATH`.
 
 ```sh
 vp install

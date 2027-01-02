@@ -1,4 +1,4 @@
-import { Effect, FileSystem, Path, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 
 import type { ReleasePlatform } from "./downloads.ts";
 import { releasePlaces } from "./release-places.ts";
@@ -88,6 +88,37 @@ const LIBRARIES = {
   ],
 };
 
+/** @hime5 kiridashi-studio.release.llama-files */
+const LLAMA = {
+  "linux-x86_64": {
+    cpuPrefix: "libggml-cpu-",
+    names: [
+      "llama-server",
+      "libllama-server-impl.so",
+      "libllama-common.so.1",
+      "libllama.so.1",
+      "libmtmd.so.1",
+      "libggml.so.1",
+      "libggml-base.so.1",
+      "libggml-cuda.so",
+    ],
+  },
+  "windows-x86_64": {
+    cpuPrefix: "ggml-cpu-",
+    names: [
+      "llama-server.exe",
+      "llama-server-impl.dll",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll",
+      "ggml.dll",
+      "ggml-base.dll",
+      "ggml-cuda.dll",
+      "libomp.dll",
+    ],
+  },
+};
+
 /** @hime5 kiridashi-studio.release.license-files */
 const LICENSES = {
   "linux-x86_64": [
@@ -101,10 +132,30 @@ const LICENSES = {
     "cudnn/LICENSE",
     "ffmpeg/LICENSE",
     "ffmpeg/README.txt",
+    "llama/LICENSE-LLVM-OpenMP",
     "onnxruntime/LICENSE",
     "onnxruntime/ThirdPartyNotices.txt",
   ],
 };
+
+const copyLlama = Effect.fn(function* copyLlama(platform: ReleasePlatform, into: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const { toolkit } = yield* releasePlaces(platform);
+  const { cpuPrefix, names } = LLAMA[platform];
+  const from = path.join(toolkit, "llama");
+  const found = yield* fs.readDirectory(from);
+  const cpus = pipe(
+    found,
+    Arr.filter((name) => pipe(name, Str.startsWith(cpuPrefix))),
+  );
+  yield* fs.makeDirectory(into, { recursive: true });
+  yield* Effect.forEach(
+    [...names, ...cpus],
+    (name) => fs.copyFile(path.join(from, name), path.join(into, name)),
+    { concurrency: 1, discard: true },
+  );
+});
 
 /** @stability unstable */
 export const copyWorker = Effect.fn(function* copyWorker(platform: ReleasePlatform, into: string) {
@@ -123,6 +174,7 @@ export const copyWorker = Effect.fn(function* copyWorker(platform: ReleasePlatfo
       ),
     { concurrency: 1, discard: true },
   );
+  yield* copyLlama(platform, path.join(into, "llama"));
 });
 
 /** @stability unstable */
@@ -132,9 +184,11 @@ export const copyLicenses = Effect.fn(function* copyLicenses(
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const { repository, toolkit } = yield* releasePlaces(platform);
+  const { app, repository, toolkit } = yield* releasePlaces(platform);
   yield* fs.makeDirectory(into, { recursive: true });
   yield* fs.copyFile(path.join(repository, "LICENSE"), path.join(into, "kiridashi-LICENSE"));
+  const llama = "llama.cpp-LICENSE";
+  yield* fs.copyFile(path.join(app, "release", llama), path.join(into, llama));
   yield* Effect.forEach(
     LICENSES[platform],
     (file) => {

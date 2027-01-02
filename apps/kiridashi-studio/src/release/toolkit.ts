@@ -37,9 +37,8 @@ export const toolkitFor = Effect.fn(function* toolkitFor(platform: ReleasePlatfo
   const unpack = Effect.fn(function* unpack(download: Download, directory: string) {
     const file = yield* fetchChecked(download, directory);
     yield* fs.makeDirectory(path.join(directory, download.into), { recursive: true });
-    yield* run(TAR[platform], ["-xf", file, "-C", download.into, "--strip-components=1"], {
-      cwd: directory,
-    });
+    const strip = `--strip-components=${download.strip}`;
+    yield* run(TAR[platform], ["-xf", file, "-C", download.into, strip], { cwd: directory });
     yield* fs.remove(path.join(directory, file));
   });
   return yield* localDirectory({

@@ -54,9 +54,9 @@ const SEQUENCE_START_MS = 83_000;
 
 /** @hime5 kiridashi.calculations.test.models */
 const MODELS = [
-  [Number("40"), "qwen3-vl-30b-a3b-uqff4"],
-  [Number("24"), "qwen3-vl-8b-bf16"],
-  [Number("16"), "qwen3-vl-4b-uqff4"],
+  [Number("40"), "qwen3-vl-30b-a3b-q4"],
+  [Number("24"), "qwen3-vl-8b-q8"],
+  [Number("16"), "qwen3-vl-4b-q4"],
 ] as const;
 
 /** @hime5 kiridashi.calculations.test.time */

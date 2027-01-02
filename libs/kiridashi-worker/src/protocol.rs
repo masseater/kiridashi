@@ -236,30 +236,30 @@ pub enum TranscribeManifest {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum VlmModelTier {
-    #[serde(rename = "qwen3-vl-4b-uqff4")]
-    Qwen3Vl4bUqff4,
-    #[serde(rename = "qwen3-vl-8b-bf16")]
-    Qwen3Vl8bBf16,
-    #[serde(rename = "qwen3-vl-30b-a3b-uqff4")]
-    Qwen3Vl30bA3bUqff4,
+    #[serde(rename = "qwen3-vl-4b-q4")]
+    Qwen3Vl4bQ4,
+    #[serde(rename = "qwen3-vl-8b-q8")]
+    Qwen3Vl8bQ8,
+    #[serde(rename = "qwen3-vl-30b-a3b-q4")]
+    Qwen3Vl30bA3bQ4,
 }
 
 impl VlmModelTier {
     #[must_use]
     pub const fn as_str(self) -> &'static str {
         match self {
-            Self::Qwen3Vl4bUqff4 => "qwen3-vl-4b-uqff4",
-            Self::Qwen3Vl8bBf16 => "qwen3-vl-8b-bf16",
-            Self::Qwen3Vl30bA3bUqff4 => "qwen3-vl-30b-a3b-uqff4",
+            Self::Qwen3Vl4bQ4 => "qwen3-vl-4b-q4",
+            Self::Qwen3Vl8bQ8 => "qwen3-vl-8b-q8",
+            Self::Qwen3Vl30bA3bQ4 => "qwen3-vl-30b-a3b-q4",
         }
     }
 
     #[must_use]
     pub fn parse(value: &str) -> Option<Self> {
         match value {
-            "qwen3-vl-4b-uqff4" => Some(Self::Qwen3Vl4bUqff4),
-            "qwen3-vl-8b-bf16" => Some(Self::Qwen3Vl8bBf16),
-            "qwen3-vl-30b-a3b-uqff4" => Some(Self::Qwen3Vl30bA3bUqff4),
+            "qwen3-vl-4b-q4" => Some(Self::Qwen3Vl4bQ4),
+            "qwen3-vl-8b-q8" => Some(Self::Qwen3Vl8bQ8),
+            "qwen3-vl-30b-a3b-q4" => Some(Self::Qwen3Vl30bA3bQ4),
             _ => None,
         }
     }

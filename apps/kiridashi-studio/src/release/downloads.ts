@@ -15,6 +15,9 @@ const ONNXRUNTIME = "https://github.com/microsoft/onnxruntime/releases/download/
 /** @hime5 kiridashi-studio.release.ffmpeg-base */
 const FFMPEG = "https://github.com/GyanD/codexffmpeg/releases/download/9.1";
 
+/** @hime5 kiridashi-studio.release.llama-base */
+const LLAMA = "https://github.com/ggml-org/llama.cpp/releases/download/b13863/llama-b13863-bin";
+
 /** @hime5 kiridashi-studio.release.cuda-manifest */
 const MANIFEST = {
   url: `${CUDA}/redistrib_12.9.1.json`,
@@ -41,28 +44,45 @@ const OTHERS = {
   "linux-x86_64": [
     {
       into: "cudnn",
+      strip: "1",
       url: `${CUDNN}/linux-x86_64/cudnn-linux-x86_64-9.12.0.46_cuda12-archive.tar.xz`,
       sha256: "21fad1b3a8a3db018868184b2082bd492633ae5101752432d655782bd108b19e",
     },
     {
       into: "onnxruntime",
+      strip: "1",
       url: `${ONNXRUNTIME}/onnxruntime-linux-x64-gpu-1.26.0.tgz`,
       sha256: "cb7df7ee2ca0f962c7ce7c839aeae36223d146a91fb4646d62fb0046f297479f",
+    },
+    {
+      into: "llama",
+      strip: "1",
+      url: `${LLAMA}-ubuntu-cuda-12.8-x64.tar.gz`,
+      sha256: "672cec08ca4ee29c6b515e8df9efad26f0389f6ef206d336adecdf9649487f4c",
     },
   ],
   "windows-x86_64": [
     {
       into: "cudnn",
+      strip: "1",
       url: `${CUDNN}/windows-x86_64/cudnn-windows-x86_64-9.12.0.46_cuda12-archive.zip`,
       sha256: "47e83e940946a13d9707cbdde6886b8750110185354e8a3d9b5e9de52e4bec2e",
     },
     {
       into: "onnxruntime",
+      strip: "1",
       url: `${ONNXRUNTIME}/onnxruntime-win-x64-gpu-1.26.0.zip`,
       sha256: "1133b1bcb0fb6f82b1c5b470b7cc15f9080a58b27dbc7b579a1fd63125ec2a15",
     },
     {
+      into: "llama",
+      strip: "0",
+      url: `${LLAMA}-win-cuda-12.4-x64.zip`,
+      sha256: "0758da7cabce64e794b13924621d582fef2090f2932361d761934029dec5ab2e",
+    },
+    {
       into: "ffmpeg",
+      strip: "1",
       url: `${FFMPEG}/ffmpeg-9.1-essentials_build.zip`,
       sha256: "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
     },
@@ -102,6 +122,7 @@ export const downloadsFor = Effect.fn(function* downloadsFor(
         Effect.flatMap(Schema.decodeUnknownEffect(Component)),
         Effect.map(({ [platform]: { relative_path: place, sha256 } }) => ({
           into: "cuda",
+          strip: "1" as const,
           url: `${CUDA}/${place}`,
           sha256,
         })),

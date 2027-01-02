@@ -5,6 +5,7 @@ mod device;
 mod embed;
 mod fbank;
 mod flac;
+mod llama;
 mod media;
 mod models;
 mod onnx;
