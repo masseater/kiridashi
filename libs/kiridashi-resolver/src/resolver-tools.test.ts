@@ -3,10 +3,17 @@ import { StageExecutor } from "@kiridashi/executor";
 import { ONE, ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Layer, Option, pipe } from "effect";
 
-import { LINES, VIDEO, VOICES, lineId, memoryLedger } from "#/testing/index.ts";
+import {
+  callTool,
+  connected,
+  imaginedTalk,
+  lineId,
+  memoryLedger,
+} from "#/scripted-session/index.ts";
 
 import { resolverMcpServer } from "./resolver-mcp-tools.ts";
-import { callTool, connected } from "./scripted-session.ts";
+
+const { video: VIDEO, lines: LINES, voices: VOICES } = imaginedTalk();
 
 /** @hime5 kiridashi.resolver.tools-test.executor */
 const executor = Layer.succeed(StageExecutor, {

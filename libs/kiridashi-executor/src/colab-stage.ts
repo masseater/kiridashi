@@ -28,10 +28,10 @@ export const stageFailure = (
     retryable: reason !== "SCHEMA_MISMATCH" && reason !== "REMOTE_UPLOAD_LIMIT_EXCEEDED",
   });
 
-const remoteManifest = (
+const remoteManifest = Effect.fn(function* remoteManifest(
   { manifestJson, inputFiles, expectedOutputs }: StageJob,
   { vramGb }: ColabSession,
-): StageJob["manifestJson"] => {
+) {
   const inputs = pipe(
     inputFiles,
     Arr.map(({ logicalName }) => ({ logicalName, path: logicalName })),
@@ -40,14 +40,21 @@ const remoteManifest = (
     expectedOutputs,
     Arr.map((logicalName) => ({ logicalName, path: logicalName })),
   );
-  return withFields(withPaths(manifestJson, inputs, outputs), (fields) => ({
+  const forColab = withFields((fields) => ({
     ...fields,
     ...("modelTier" in fields && { modelTier: VlmSelection.vlmModelForVram(vramGb) }),
     ...(fields["modelVariant"] === "large-v3-turbo-q8_0" && {
       modelVariant: "large-v3-turbo-f16",
     }),
   }));
-};
+  return yield* pipe(
+    manifestJson,
+    withPaths(inputs, outputs),
+    forColab,
+    encodeManifest,
+    Effect.orDie,
+  );
+});
 
 /** @stability unstable */
 export const runRemotely = Effect.fn(function* runRemotely(
@@ -63,7 +70,7 @@ export const runRemotely = Effect.fn(function* runRemotely(
     ({ logicalName, localPath }) => upload(runtime, localPath, `${directory}/${logicalName}`),
     { concurrency: 1, discard: true },
   );
-  const manifest = yield* pipe(encodeManifest(remoteManifest(request, session)), Effect.orDie);
+  const manifest = yield* remoteManifest(request, session);
   yield* uploadText(runtime, `${directory}/manifest.json`, manifest);
   const outcome = yield* runJob(
     { runtime, directory },

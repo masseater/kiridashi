@@ -10,9 +10,6 @@ import { theme } from "./src/theme.ts";
 const { test } = browserTest({ width: 1600, height: 1000 });
 
 export default defineConfig(() => ({
-  msch: {
-    fallow: { entry: ["src/testing/*.ts"], allowImports: ["libs", "apps/kiridashi-server"] },
-  },
   plugins: [
     lapse(),
     serveStudio(),

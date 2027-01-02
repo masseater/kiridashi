@@ -1,14 +1,13 @@
-import { createSdkMcpServer } from "@anthropic-ai/claude-agent-sdk";
-import type {
-  McpSdkServerConfigWithInstance,
-  SdkMcpToolDefinition,
-} from "@anthropic-ai/claude-agent-sdk";
+import type { McpSdkServerConfigWithInstance } from "@anthropic-ai/claude-agent-sdk";
 import type { StageExecutor } from "@kiridashi/executor";
-import { Effect, pipe } from "effect";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import { Array as Arr, Effect, Option, pipe } from "effect";
 import type { Context } from "effect";
 
 import type { ResolveScope, ResolverLedger } from "./resolver-ledger.ts";
 import { textTool } from "./text-tool.ts";
+import type { OfferedTool } from "./text-tool.ts";
 import {
   askLocalVlm,
   commitUtterancePatches,
@@ -27,10 +26,7 @@ import {
 /** @hime5 kiridashi.resolver.tool-context */
 type ToolContext = Context.Context<ResolverLedger | StageExecutor>;
 
-const readingTools = (
-  scope: ResolveScope,
-  context: ToolContext,
-): readonly SdkMcpToolDefinition[] => [
+const readingTools = (scope: ResolveScope, context: ToolContext): readonly OfferedTool[] => [
   textTool(
     {
       name: "get_dialogue_window",
@@ -61,10 +57,7 @@ const readingTools = (
   ),
 ];
 
-const writingTools = (
-  scope: ResolveScope,
-  context: ToolContext,
-): readonly SdkMcpToolDefinition[] => [
+const writingTools = (scope: ResolveScope, context: ToolContext): readonly OfferedTool[] => [
   textTool(
     {
       name: "upsert_character",
@@ -86,17 +79,44 @@ const writingTools = (
   ),
 ];
 
+/** @hime5 kiridashi.resolver.server-name */
+const SERVER_NAME = "resolver";
+
+const serverOf = (tools: readonly OfferedTool[]): Effect.Effect<McpServer> =>
+  Effect.sync(() => {
+    const instance = new McpServer(
+      { name: SERVER_NAME, version: "1.0.0" },
+      { capabilities: { tools: {} } },
+    );
+    instance.server.setRequestHandler(ListToolsRequestSchema, () => ({
+      tools: pipe(
+        tools,
+        Arr.map(({ listing }) => listing),
+      ),
+    }));
+    instance.server.setRequestHandler(CallToolRequestSchema, ({ params }) =>
+      pipe(
+        tools,
+        Arr.findFirst(({ listing }) => listing.name === params.name),
+        Option.match({
+          onNone: () => ({
+            content: [{ type: "text" as const, text: `${params.name} という道具は無い` }],
+            isError: true,
+          }),
+          onSome: ({ call }) => pipe(call(params.arguments ?? {}), Effect.runPromise),
+        }),
+      ),
+    );
+    return instance;
+  });
+
 export const resolverMcpServer = (
   scope: ResolveScope,
 ): Effect.Effect<McpSdkServerConfigWithInstance, never, ResolverLedger | StageExecutor> =>
   pipe(
     Effect.context<ResolverLedger | StageExecutor>(),
-    Effect.map((context) =>
-      createSdkMcpServer({
-        name: "resolver",
-        version: "1.0.0",
-        alwaysLoad: true,
-        tools: [...readingTools(scope, context), ...writingTools(scope, context)],
-      }),
+    Effect.flatMap((context) =>
+      serverOf([...readingTools(scope, context), ...writingTools(scope, context)]),
     ),
+    Effect.map((instance) => ({ type: "sdk", name: SERVER_NAME, instance })),
   );

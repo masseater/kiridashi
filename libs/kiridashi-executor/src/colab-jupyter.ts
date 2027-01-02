@@ -228,7 +228,10 @@ const startKernel = Effect.fn(function* startKernel(runtime: JupyterRuntime) {
   return id;
 });
 
-const executeRequest = (messageId: string, code: string): Schema.Json => ({
+const executeRequest = (
+  messageId: string,
+  code: string,
+): Readonly<Record<string, Schema.Json>> => ({
   header: {
     msg_id: messageId,
     msg_type: "execute_request",

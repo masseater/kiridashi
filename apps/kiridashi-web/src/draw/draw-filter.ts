@@ -46,7 +46,8 @@ type CastOptions = Readonly<{
 /** @hime5 kiridashi-web.draw.draw-select */
 type DrawSelect = (html: Kit, options: CastOptions) => Drawn;
 
-const isDrawSelect = (part: unknown): part is DrawSelect => Predicate.isFunction(part);
+const isDrawSelect: Predicate.Refinement<unknown, DrawSelect> = (part): part is DrawSelect =>
+  Predicate.isFunction(part);
 
 /** @hime5 kiridashi-web.draw.cast-select */
 const CastSelect = pipe(SearchSelect, Option.liftPredicate(isDrawSelect), Option.getOrThrow);

@@ -1,0 +1,50 @@
+[package]
+name = "kiridashi-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Separates vocals, transcribes, embeds voices, observes scenes and cuts clips for kiridashi."
+publish = false
+
+[features]
+cuda = [
+  "candle-roformer/cuda",
+  "mistralrs/cuda",
+  "mistralrs/flash-attn",
+  "ort/cuda",
+  "whisper-rs/cuda",
+]
+
+[dependencies]
+anyhow = "=1.0.106"
+base64 = "=0.23.1"
+blake3 = "=1.8.9"
+candle-core = "=0.11.1"
+candle-nn = "=0.11.1"
+candle-roformer = "=1.0.2"
+clap = { version = "=4.6.10", features = ["derive"] }
+flacenc = "=0.5.1"
+hound = "=3.5.1"
+image = { version = "=0.25.10", default-features = false, features = ["png", "webp"] }
+mimalloc = { version = "=3.7.3", default-features = false }
+mistralrs = { git = "https://github.com/EricLBuehler/mistral.rs", rev = "3de766de0d2742f8362eef532d76f2be354bf9aa" }
+ort = "=2.0.0-rc.15"
+realfft = "=3.5.1"
+rubato = "=5.2.0"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.158", features = ["float_roundtrip"] }
+sha2 = "=0.11.3"
+symphonia = { version = "=0.6.1", default-features = false, features = ["flac"] }
+tokio = { version = "=1.55.1", features = ["rt-multi-thread"] }
+toktrie_hf_tokenizers = "=1.4.0"
+ureq = "=3.6.1"
+webp = { version = "=0.3.1", default-features = false }
+whisper-rs = "=0.16.0"
+
+[dev-dependencies]
+tempfile = "=3.27.0"
+
+[lints]
+workspace = true
