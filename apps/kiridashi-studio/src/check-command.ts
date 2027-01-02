@@ -20,8 +20,8 @@ const unpacked = Effect.fn(function* unpacked() {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const directory = yield* fs.makeTempDirectory();
-  const zip = path.resolve("release-assets", "kiridashi-windows-x86_64.zip");
-  yield* run("7z", ["x", `-o${directory}`, zip]);
+  const archive = path.resolve("release-assets", "kiridashi-windows-x86_64.7z");
+  yield* run("7z", ["x", `-o${directory}`, archive]);
   return path.join(directory, "kiridashi-windows-x86_64");
 });
 

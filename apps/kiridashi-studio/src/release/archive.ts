@@ -29,7 +29,7 @@ const archiveWindows = Effect.gen(function* archiveWindows() {
   const { assets, cache, staged } = yield* stagedFor("windows-x86_64", name);
   yield* copyApp(staged);
   yield* copyWorker("windows-x86_64", path.join(staged, "bin"));
-  yield* run("7z", ["a", "-tzip", path.join(assets, `${name}.zip`), name], {
+  yield* run("7z", ["a", "-t7z", path.join(assets, `${name}.7z`), name], {
     cwd: cache,
     show: true,
   });
