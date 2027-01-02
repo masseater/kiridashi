@@ -24,19 +24,20 @@ const clock = (ms: number): string => {
   return `${String(minutes)}:${Str.padStart(CLOCK_WIDTH, "0")(whole)}.${String(tenths % TENTHS_PER_SECOND)}`;
 };
 
-const nameOf = (characters: readonly Character[], { characterId }: Utterance): string | null =>
+const nameOf = (
+  characters: readonly Character[],
+  { characterId }: Utterance,
+): Option.Option<string> =>
   pipe(
     characters,
     Arr.findFirst((character) => character.characterId === characterId),
     Option.map(({ name }) => name),
-    Option.getOrNull,
   );
 
-const shownObservation = ({ vlmObservation }: Utterance): Schema.Json =>
+const shownObservation = ({ vlmObservation }: Utterance): Option.Option<Schema.Json> =>
   pipe(
     Option.fromNullishOr(vlmObservation),
     Option.map((observation) => pipe(observation, Rec.filter(Predicate.isNotNull))),
-    Option.getOrNull,
   );
 
 /** @hime5 kiridashi.resolver.row-columns */
@@ -54,9 +55,9 @@ export const dialogueRows = (
       `${clock(utterance.startMs)}-${clock(utterance.endMs)}`,
       utterance.rawClusterId,
       utterance.clusterTier,
-      nameOf(characters, utterance),
+      pipe(nameOf(characters, utterance), Option.getOrNull),
       utterance.isOverlapped,
-      shownObservation(utterance),
+      pipe(shownObservation(utterance), Option.getOrNull),
       utterance.rawTranscript,
     ]),
   );

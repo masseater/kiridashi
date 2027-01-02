@@ -1,7 +1,7 @@
 import { Effect } from "effect";
 import { Component, Mount } from "effect/ui";
 
-const refuse = (event: Event): void => {
+const refuse: EventListener = (event) => {
   if (!(event.target instanceof HTMLInputElement)) {
     event.preventDefault();
   }

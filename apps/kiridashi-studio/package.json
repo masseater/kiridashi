@@ -1,0 +1,23 @@
+{
+  "name": "kiridashi-studio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Starts kiridashi on this computer: the studio, its server and the worker.",
+  "bin": {
+    "kiridashi": "./bin/kiridashi.ts"
+  },
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
+  },
+  "dependencies": {
+    "@effect/platform-node": "catalog:",
+    "@kiridashi/server": "workspace:*",
+    "@r_masseater/node-repo": "catalog:",
+    "effect": "catalog:stack"
+  },
+  "devDependencies": {
+    "vite-plus": "catalog:stack"
+  }
+}

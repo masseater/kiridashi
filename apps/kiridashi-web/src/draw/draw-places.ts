@@ -55,9 +55,12 @@ const account = (html: Kit, { colab }: Overview): Drawn => {
   if (colab === "SIGNED_OUT") {
     return ButtonLink(html, {
       href: "/api/colab/sign-in",
+      external: true,
       variant: "outline",
       size: "sm",
-    }).children(messages.text("signInColab"));
+    })
+      .attr("target", "_self")
+      .children(messages.text("signInColab"));
   }
   return Text(html.p, { size: "xs", tone: "warning" }).children(
     messages.text("colabNotConfigured"),

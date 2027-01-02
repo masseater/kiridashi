@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>masseater/msch//libs/msch/renovate"]
+  "extends": ["github>masseater/msch//libs/msch/renovate"],
+  "packageRules": [
+    {
+      "description": "mistralrs takes its tokens as types of the toktrie_hf_tokenizers that it depends on, so both move together by hand.",
+      "matchPackageNames": ["toktrie_hf_tokenizers"],
+      "enabled": false
+    }
+  ]
 }

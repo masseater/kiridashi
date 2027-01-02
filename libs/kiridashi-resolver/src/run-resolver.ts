@@ -28,23 +28,22 @@ const remainingIn = Effect.fn(function* remainingIn(scope: ResolveScope) {
   return unassignedIn(scope, text);
 });
 
-const askUntilNamed = (
+const askUntilNamed = Effect.fn(function* askUntilNamed(
   assignment: Assignment,
   rounds: number,
-): Effect.Effect<
+): Effect.fn.Return<
   readonly Utterance[],
   ResolverError,
   ClaudeSession | ResolverLedger | StageExecutor
-> =>
-  Effect.gen(function* askUntilNamed_() {
-    yield* askClaude(assignment);
-    const remaining = yield* remainingIn(assignment.scope);
-    if (Arr.isReadonlyArrayEmpty(remaining) || rounds <= ONE) {
-      return remaining;
-    }
-    const prompt = remainingPrompt(assignment.prompt, remaining);
-    return yield* askUntilNamed({ ...assignment, prompt }, rounds - ONE);
-  });
+> {
+  yield* askClaude(assignment);
+  const remaining = yield* remainingIn(assignment.scope);
+  if (Arr.isReadonlyArrayEmpty(remaining) || rounds <= ONE) {
+    return remaining;
+  }
+  const prompt = remainingPrompt(assignment.prompt, remaining);
+  return yield* askUntilNamed({ ...assignment, prompt }, rounds - ONE);
+});
 
 export const resolveCast = Effect.fn(function* resolveCast(videoId: typeof VideoId.Type) {
   const ledger = yield* ResolverLedger;

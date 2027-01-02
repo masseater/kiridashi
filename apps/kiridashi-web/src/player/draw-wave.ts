@@ -44,6 +44,7 @@ const samplesAt = (url: string): Effect.Effect<Float32Array, never, HttpClient.H
       }),
     ),
     Effect.map((audio) => audio.getChannelData(ZERO)),
+    Effect.tapError((refusal) => Effect.logWarning("波形の音を読めない", refusal)),
     Effect.orElseSucceed(() => new Float32Array()),
   );
 

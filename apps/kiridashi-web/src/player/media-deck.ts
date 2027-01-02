@@ -104,11 +104,12 @@ export const untilEnd = (deck: MediaDeck, take: AnyTake): Effect.Effect<void> =>
   );
 
 /** @stability experimental */
-export const mute = (deck: MediaDeck, { isPure, startMs }: AnyTake): void => {
-  const { picture, voice } = deck;
-  if (isPure && voice.muted && !picture.paused) {
-    voice.currentTime = Num.max(ZERO, picture.currentTime - secondsOf(startMs));
-  }
-  picture.muted = isPure;
-  voice.muted = !isPure;
-};
+export const mute = (deck: MediaDeck, { isPure, startMs }: AnyTake): Effect.Effect<void> =>
+  Effect.sync(() => {
+    const { picture, voice } = deck;
+    if (isPure && voice.muted && !picture.paused) {
+      voice.currentTime = Num.max(ZERO, picture.currentTime - secondsOf(startMs));
+    }
+    picture.muted = isPure;
+    voice.muted = !isPure;
+  });

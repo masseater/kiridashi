@@ -24,11 +24,21 @@ export const facts = ({ html, cast }: Seen, line: Line): Drawn => {
     Text(html.span, { size: "sm", quiet: true, numeric: true }).children(
       messages.text("confidence", { value: percent }),
     ),
-    ButtonLink(html, { href: exportUrl(line, EXPORT_FORMAT.voice), variant: "ghost", size: "sm" })
-      .attr("download", "")
+    ButtonLink(html, {
+      href: exportUrl(line, EXPORT_FORMAT.voice),
+      external: true,
+      variant: "ghost",
+      size: "sm",
+    })
+      .attrs({ download: "", target: "_self" })
       .children(messages.text("downloadWav")),
-    ButtonLink(html, { href: exportUrl(line, EXPORT_FORMAT.movie), variant: "ghost", size: "sm" })
-      .attr("download", "")
+    ButtonLink(html, {
+      href: exportUrl(line, EXPORT_FORMAT.movie),
+      external: true,
+      variant: "ghost",
+      size: "sm",
+    })
+      .attrs({ download: "", target: "_self" })
       .children(messages.text("downloadMp4")),
   );
 };

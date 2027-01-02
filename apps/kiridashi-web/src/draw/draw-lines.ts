@@ -108,8 +108,8 @@ const columns = ({ html, cast }: Seen, line: Line): Drawn => {
   );
   const time = clock(line.clampedStartMs);
   const href = exportUrl(line, EXPORT_FORMAT.voice);
-  const save = ButtonLink(html, { href, variant: "ghost", size: "icon" })
-    .attrs({ download: "", "aria-label": messages.text("downloadLine", { time }) })
+  const save = ButtonLink(html, { href, external: true, variant: "ghost", size: "icon" })
+    .attrs({ download: "", target: "_self", "aria-label": messages.text("downloadLine", { time }) })
     .children(Icon(html, { node: Download }));
   const marks = Cluster(html.div, { gap: "xs", nowrap: true, justify: "end" }).children(
     ...mark(html, messages.text("overlap"), line.isOverlapped),

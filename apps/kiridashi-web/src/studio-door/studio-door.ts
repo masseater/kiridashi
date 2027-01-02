@@ -1,8 +1,11 @@
+import { FinishedStudio } from "@kiridashi/server/imagined-studio";
 import {
   Array as Arr,
+  Context,
   Effect,
   FileSystem,
   Latch,
+  Layer,
   Option,
   Order,
   Path,
@@ -11,7 +14,6 @@ import {
   pipe,
 } from "effect";
 import type { PlatformError } from "effect";
-import { FinishedStudio } from "kiridashi-server/testing";
 
 /** @hime5 kiridashi-web.testing.studio-origin */
 const STUDIO_ORIGIN = "http://127.0.0.1:4319";
@@ -53,11 +55,8 @@ type Controls = Readonly<
   Record<string, Effect.Effect<unknown, PlatformError.PlatformError, ControlServices>>
 >;
 
-/**
- * @hime5 kiridashi-web.testing.open-door
- * @stability experimental
- */
-export const openDoor = Effect.gen(function* openDoor() {
+/** @hime5 kiridashi-web.testing.open-door */
+const openDoor = Effect.gen(function* openDoor() {
   const { root, handler } = yield* FinishedStudio;
   const context = yield* Effect.context<ControlServices>();
   const gate = yield* Latch.make(true);
@@ -77,7 +76,7 @@ export const openDoor = Effect.gen(function* openDoor() {
     yield* Effect.when(note, Effect.succeed(isStream));
     return response;
   });
-  return (request: Request): Promise<Response> =>
+  return (request: Request): Effect.Effect<Response> =>
     pipe(
       Option.fromNullishOr(controls[new URL(request.url).pathname]),
       Option.match({
@@ -89,6 +88,16 @@ export const openDoor = Effect.gen(function* openDoor() {
           ),
       }),
       Effect.orDie,
-      Effect.runPromiseWith(context),
+      Effect.provide(context),
     );
 });
+
+export class StudioDoor extends Context.Service<StudioDoor, Effect.Success<typeof openDoor>>()(
+  "kiridashi-web/studio-door/studio-door/StudioDoor",
+) {}
+
+/**
+ * @hime5 kiridashi-web.testing.studio-door-live
+ * @stability experimental
+ */
+export const StudioDoorLive = Layer.effect(StudioDoor, openDoor);

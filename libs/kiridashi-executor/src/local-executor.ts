@@ -46,7 +46,7 @@ const executeLocally = Effect.fn(function* executeLocally(
     concurrency: 1,
   });
   const result = yield* pipe(
-    runWorker(subcommandOf(request), withPaths(manifestJson, inputs, outputs), onProgress),
+    runWorker(subcommandOf(request), withPaths(inputs, outputs)(manifestJson), onProgress),
     Effect.mapError(toStageError(stage)),
   );
   const resultJson = yield* Effect.fromOption(result, () =>

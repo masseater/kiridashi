@@ -1,14 +1,8 @@
-import { tool } from "@anthropic-ai/claude-agent-sdk";
-import type { SdkMcpToolDefinition } from "@anthropic-ai/claude-agent-sdk";
-import { Effect, Record as Rec, Schema, SchemaAST, pipe } from "effect";
+import type { CallToolResult, Tool } from "@modelcontextprotocol/sdk/types.js";
+import { Effect, Schema, pipe } from "effect";
 import type { Context } from "effect";
-import { fromJSONSchema } from "zod";
-import type { ZodType } from "zod";
 
 import type { ResolverError } from "./resolver-error.ts";
-
-/** @hime5 kiridashi.resolver.tool-answer */
-type ToolAnswer = Readonly<{ content: { type: "text"; text: string }[]; isError: boolean }>;
 
 /** @hime5 kiridashi.resolver.encode-answer */
 const encodeAnswer = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
@@ -23,25 +17,33 @@ export type TextTool<Fields extends PlainFields, Req> = Readonly<{
   answer: (input: Schema.Struct<Fields>["Type"]) => Effect.Effect<unknown, ResolverError, Req>;
 }>;
 
-const answerText = (text: string, isError: boolean): ToolAnswer => ({
+/** @hime5 kiridashi.resolver.offered-tool */
+export type OfferedTool = Readonly<{
+  listing: Tool;
+  call: (received: unknown) => Effect.Effect<CallToolResult>;
+}>;
+
+const answerText = (text: string, isError: boolean): CallToolResult => ({
   content: [{ type: "text", text }],
   isError,
 });
 
-const zodField = (field: Schema.Constraint): ZodType => {
-  const { schema, definitions } = Schema.toJsonSchemaDocument(field);
-  const zodType = fromJSONSchema({ ...schema, $defs: definitions });
-  if (SchemaAST.isOptional(field.ast)) {
-    return zodType.optional();
-  }
-  return zodType;
+const inputSchemaOf = (input: Schema.Constraint): Tool["inputSchema"] => {
+  const { schema, definitions } = Schema.toJsonSchemaDocument(input);
+  return { ...schema, $defs: definitions, type: "object" };
 };
 
 export const textTool = <Fields extends PlainFields, Req>(
   { name, description, input, answer }: TextTool<Fields, Req>,
   context: Context.Context<Req>,
-): SdkMcpToolDefinition =>
-  tool(name, description, pipe(input.fields, Rec.map(zodField)), (received) =>
+): OfferedTool => ({
+  listing: {
+    name,
+    description,
+    inputSchema: inputSchemaOf(input),
+    _meta: { "anthropic/alwaysLoad": true },
+  },
+  call: (received) =>
     pipe(
       Schema.decodeUnknownEffect(input)(received),
       Effect.flatMap(answer),
@@ -50,6 +52,6 @@ export const textTool = <Fields extends PlainFields, Req>(
         onFailure: ({ message }) => answerText(message, true),
         onSuccess: (text) => answerText(text, false),
       }),
-      Effect.runPromiseWith(context),
+      Effect.provide(context),
     ),
-  );
+});

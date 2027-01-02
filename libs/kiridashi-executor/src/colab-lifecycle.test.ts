@@ -1,6 +1,7 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { layerWebSocketConstructor } from "@effect/platform-node/NodeSocket";
-import { expect, layer } from "@effect/vitest";
+import { afterEach, expect, layer } from "@effect/vitest";
+import { fakeColab, whileTimePasses } from "@kiridashi/imagined/colab";
 import { ONE, ZERO } from "@kiridashi/studio-schema";
 import type { AppRouting } from "@kiridashi/studio-schema";
 import {
@@ -19,9 +20,6 @@ import {
 } from "effect";
 import { Digest, SecureRandom } from "effect/crypto";
 import { FetchHttpClient } from "effect/http";
-import { afterEach } from "vite-plus/test";
-
-import { FAR_FUTURE, OVER_UPLOAD_LIMIT, fakeColab, whileTimePasses } from "#/testing/index.ts";
 
 import {
   ColabExecutor,
@@ -38,6 +36,7 @@ import {
   inputReference,
   outputReference,
 } from "./index.ts";
+import { MAX_REMOTE_UPLOAD_BYTES } from "./stage-executor.ts";
 
 type StageExecution = StageExecutor["Service"];
 
@@ -84,7 +83,7 @@ const ROUTING: typeof AppRouting.Type = {
 const TOKENS = {
   accessToken: Redacted.make("obviously-fake"),
   refreshToken: Redacted.make("obviously-fake"),
-  expiresAt: Date.parse(FAR_FUTURE),
+  expiresAt: Date.parse("2999-01-01T00:00:00Z"),
 };
 
 /** @hime5 kiridashi.colab.test.client */
@@ -174,7 +173,7 @@ const withoutRuntimeIds = (calls: MutableList.MutableList<string>): readonly str
 layer(executors)("a stage on Colab", (it) => {
   it.effect("runs on one managed runtime that is destroyed when its scope ends", () =>
     Effect.gen(function* remoteStage() {
-      const { calls } = fakeColab({});
+      const { calls } = yield* fakeColab({});
       const executor = yield* StageExecutor;
       const { withSession } = yield* ColabExecutor;
       const { readFileString } = yield* FileSystem.FileSystem;
@@ -192,7 +191,7 @@ layer(executors)("a stage on Colab", (it) => {
 
   it.effect("is destroyed when it is lost, and the chunk finishes locally", () =>
     Effect.gen(function* lostRuntime() {
-      const { calls } = fakeColab({ isStageLost: true });
+      const { calls } = yield* fakeColab({ isStageLost: true });
       const { execute } = yield* StageExecutor;
       const { withSession } = yield* ColabExecutor;
       const { executedBackend, resultJson } = yield* withSession(execute(request, ignoreProgress));
@@ -212,12 +211,12 @@ layer(executors)("a stage on Colab", (it) => {
 layer(executors)("the limits around Colab", (it) => {
   it.effect("inputs over the upload limit are refused before anything is sent", () =>
     Effect.gen(function* refusedUpload() {
-      const { calls } = fakeColab({});
+      const { calls } = yield* fakeColab({});
       const { execute } = yield* StageExecutor;
       const movie = {
         logicalName: "source.mp4",
         localPath: "/nowhere/source.mp4",
-        byteLength: OVER_UPLOAD_LIMIT,
+        byteLength: MAX_REMOTE_UPLOAD_BYTES + ONE,
       };
       const { reason, retryable } = yield* pipe(
         execute({ ...request, inputFiles: [movie] }, ignoreProgress),
@@ -232,7 +231,7 @@ layer(executors)("the limits around Colab", (it) => {
   it.effect("the sweep deletes only managed runtimes that no stage holds", () =>
     Effect.gen(function* sweep() {
       const existing = ["kiridashi-managed-orphan", "someone-elses", "managed-x"];
-      const { calls } = fakeColab({ existing });
+      const { calls } = yield* fakeColab({ existing });
       const { sweepOrphans } = yield* ColabExecutor;
       yield* sweepOrphans;
 

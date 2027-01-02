@@ -116,26 +116,25 @@ export const getRuntime = Effect.fn(
   Effect.mapError(describe("ランタイムに接続できない")),
 );
 
-const listPage = (
+const listPage = Effect.fn(function* listPage(
   pageToken: string,
-): Effect.Effect<readonly string[], ColabError, Effect.Services<ReturnType<typeof send>>> =>
-  Effect.gen(function* listPage_() {
-    const { runtimes = [], nextPageToken = "" } = yield* pipe(
-      HttpClientRequest.get(`${SERVICE_ROOT}/runtimes`),
-      HttpClientRequest.setUrlParams({ pageToken }),
-      send,
-      Effect.flatMap(HttpClientResponse.schemaBodyJson(RuntimeList)),
-      Effect.mapError(describe("ランタイムの一覧を読めない")),
-    );
-    const ids = pipe(
-      runtimes,
-      Arr.map(({ name }) => pipe(name, Str.replace(RESOURCE_PREFIX, ""))),
-    );
-    if (Str.isEmpty(nextPageToken)) {
-      return ids;
-    }
-    return [...ids, ...(yield* listPage(nextPageToken))];
-  });
+): Effect.fn.Return<readonly string[], ColabError, Effect.Services<ReturnType<typeof send>>> {
+  const { runtimes = [], nextPageToken = "" } = yield* pipe(
+    HttpClientRequest.get(`${SERVICE_ROOT}/runtimes`),
+    HttpClientRequest.setUrlParams({ pageToken }),
+    send,
+    Effect.flatMap(HttpClientResponse.schemaBodyJson(RuntimeList)),
+    Effect.mapError(describe("ランタイムの一覧を読めない")),
+  );
+  const ids = pipe(
+    runtimes,
+    Arr.map(({ name }) => pipe(name, Str.replace(RESOURCE_PREFIX, ""))),
+  );
+  if (Str.isEmpty(nextPageToken)) {
+    return ids;
+  }
+  return [...ids, ...(yield* listPage(nextPageToken))];
+});
 
 /**
  * @stability unstable

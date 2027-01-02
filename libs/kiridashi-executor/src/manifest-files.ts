@@ -14,30 +14,29 @@ const isJsonList = Schema.is(Schema.Array(Schema.Json));
 
 const isJsonRecord = Schema.is(Schema.Record(Schema.String, Schema.Json));
 
-const mapStrings = (json: SchemaTypes.Json, change: (text: string) => string): SchemaTypes.Json => {
-  if (Predicate.isString(json)) {
-    return change(json);
-  }
-  if (isJsonList(json)) {
-    return pipe(
-      json,
-      Arr.map((item) => mapStrings(item, change)),
-    );
-  }
-  if (isJsonRecord(json)) {
-    return pipe(
-      json,
-      Rec.map((item) => mapStrings(item, change)),
-    );
-  }
-  return json;
+/** @hime5 kiridashi.executor.manifest-change */
+type ManifestChange = (manifest: SchemaTypes.Json) => SchemaTypes.Json;
+
+const mapStrings = (change: (text: string) => string): ManifestChange => {
+  const changed = (json: SchemaTypes.Json): SchemaTypes.Json => {
+    if (Predicate.isString(json)) {
+      return change(json);
+    }
+    if (isJsonList(json)) {
+      return pipe(json, Arr.map(changed));
+    }
+    if (isJsonRecord(json)) {
+      return pipe(json, Rec.map(changed));
+    }
+    return json;
+  };
+  return changed;
 };
 
 export const withPaths = (
-  manifest: SchemaTypes.Json,
   inputs: readonly NamedPath[],
   outputs: readonly NamedPath[],
-): SchemaTypes.Json => {
+): ManifestChange => {
   const paths = Rec.fromEntries([
     ...pipe(
       inputs,
@@ -48,7 +47,7 @@ export const withPaths = (
       Arr.map(({ logicalName, path }) => [outputReference(logicalName), path] as const),
     ),
   ]);
-  return mapStrings(manifest, (text) =>
+  return mapStrings((text) =>
     pipe(
       paths,
       Rec.get(text),
@@ -65,17 +64,18 @@ export const pathsByName = (paths: readonly NamedPath[]): Readonly<Record<string
     ),
   );
 
-export const withFields = (
-  manifest: SchemaTypes.Json,
-  change: (
-    fields: Readonly<Record<string, SchemaTypes.Json>>,
-  ) => Readonly<Record<string, SchemaTypes.Json>>,
-): SchemaTypes.Json => {
-  if (isJsonRecord(manifest)) {
-    return change(manifest);
-  }
-  return manifest;
-};
+export const withFields =
+  (
+    change: (
+      fields: Readonly<Record<string, SchemaTypes.Json>>,
+    ) => Readonly<Record<string, SchemaTypes.Json>>,
+  ): ManifestChange =>
+  (manifest) => {
+    if (isJsonRecord(manifest)) {
+      return change(manifest);
+    }
+    return manifest;
+  };
 
 export const subcommandOf = ({
   stage,

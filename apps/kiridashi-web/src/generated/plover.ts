@@ -1,5 +1,7 @@
 /// <reference path="../../node_modules/.plover/site-config.d.ts" />
 
+import type { StudioRoute as routes } from "#/routes.ts";
+
 import type { app } from "#/app.ts";
 
 import type { server } from "@r_masseater/plover/worker";
@@ -11,6 +13,7 @@ declare module "@r_masseater/plover/register" {
   interface Register {
     readonly remote: never;
     readonly server: never;
+    readonly routes: typeof routes;
   }
 }
 

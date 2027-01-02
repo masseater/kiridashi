@@ -9,7 +9,7 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./scripted-session": "./src/scripted-session.ts"
+    "./scripted-session": "./src/scripted-session/index.ts"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "catalog:",
@@ -17,8 +17,7 @@
     "@kiridashi/executor": "workspace:*",
     "@kiridashi/studio-schema": "workspace:*",
     "@modelcontextprotocol/sdk": "catalog:",
-    "effect": "catalog:stack",
-    "zod": "catalog:"
+    "effect": "catalog:stack"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",

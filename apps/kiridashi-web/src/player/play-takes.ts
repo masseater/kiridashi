@@ -36,11 +36,7 @@ const played = (deck: MediaDeck, take: AnyTake): Stream.Stream<string> => {
 const performed = (deck: MediaDeck, takes: Stream.Stream<AnyTake>): Stream.Stream<string> =>
   pipe(
     takes,
-    Stream.tap((take) =>
-      Effect.sync(() => {
-        mute(deck, take);
-      }),
-    ),
+    Stream.tap((take) => mute(deck, take)),
     Stream.changesWith(isSameTake),
     Stream.switchMap((take) => played(deck, take)),
   );

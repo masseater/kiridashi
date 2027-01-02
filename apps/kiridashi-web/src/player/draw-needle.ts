@@ -17,19 +17,24 @@ const NeedleArgs = Schema.Struct({ clipStartMs: Schema.Finite, clipEndMs: Schema
 
 type Needle = typeof NeedleArgs.Type;
 
-const drawNeedle = (canvas: HTMLCanvasElement, picture: HTMLVideoElement, needle: Needle): void => {
-  const { clipStartMs, clipEndMs } = needle;
-  const played = (picture.currentTime * SECOND_MS - clipStartMs) / (clipEndMs - clipStartMs);
-  pipe(
-    Option.fromNullOr(canvas.getContext("2d")),
-    Option.map((pen) => {
-      pen.clearRect(ZERO, ZERO, canvas.width, canvas.height);
-      pen.fillStyle = themeColors(canvas).colors.primary;
-      pen.fillRect(played * (canvas.width - NEEDLE_WIDTH), ZERO, NEEDLE_WIDTH, canvas.height);
-      return pen;
-    }),
-  );
-};
+const drawNeedle = (
+  canvas: HTMLCanvasElement,
+  picture: HTMLVideoElement,
+  needle: Needle,
+): Effect.Effect<void> =>
+  Effect.sync(() => {
+    const { clipStartMs, clipEndMs } = needle;
+    const played = (picture.currentTime * SECOND_MS - clipStartMs) / (clipEndMs - clipStartMs);
+    pipe(
+      Option.fromNullOr(canvas.getContext("2d")),
+      Option.map((pen) => {
+        pen.clearRect(ZERO, ZERO, canvas.width, canvas.height);
+        pen.fillStyle = themeColors(canvas).colors.primary;
+        pen.fillRect(played * (canvas.width - NEEDLE_WIDTH), ZERO, NEEDLE_WIDTH, canvas.height);
+        return pen;
+      }),
+    );
+  });
 
 const nextFrame: Effect.Effect<void> = Effect.callback((resume) => {
   const frame = requestAnimationFrame(() => {
@@ -69,9 +74,7 @@ const followed = (
   picture: HTMLVideoElement,
   needle: Needle,
 ): Stream.Stream<never> => {
-  const frame = Effect.sync(() => {
-    drawNeedle(canvas, picture, needle);
-  });
+  const frame = drawNeedle(canvas, picture, needle);
   const untilPaused = pipe(
     nextFrame,
     Effect.andThen(frame),

@@ -4,20 +4,21 @@ import { ONE, TWO, ZERO } from "@kiridashi/studio-schema";
 import { Array as Arr, Effect, Layer, MutableList, Ref, String as Str, pipe } from "effect";
 
 import {
-  LINES,
   LedgerContents,
-  VIDEO,
-  VOICES,
-  memoryLedger,
+  SessionLog,
+  imaginedTalk,
   lineId,
+  memoryLedger,
   personId,
   sceneIdOf,
-} from "#/testing/index.ts";
+  scriptedSession,
+} from "#/scripted-session/index.ts";
 
 import { resolveCast, resolveScene } from "./run-resolver.ts";
-import { SessionLog, scriptedSession } from "./scripted-session.ts";
 
 type ToolCall = Parameters<typeof scriptedSession>[0][number][number];
+
+const { video: VIDEO, lines: LINES, voices: VOICES } = imaginedTalk();
 
 /** @hime5 kiridashi.resolver.test.mage */
 const MAGE = personId(ZERO);
